@@ -80,7 +80,10 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #00ffcc;
         }
-    </style>
+    
+.nr-shell{max-width:900px;margin:auto;padding:14px;border:1px solid rgba(0,229,255,.45);border-radius:22px;background:linear-gradient(145deg,#101638,#070a1d);box-shadow:0 0 28px rgba(0,229,255,.12)}.nr-hud{display:flex;justify-content:space-around;gap:10px;padding:8px 4px 14px}.nr-hud div{display:flex;flex-direction:column;align-items:center;gap:3px}.nr-hud small{font:700 9px Orbitron,sans-serif;color:#9eafd1;letter-spacing:.12em}.nr-hud b{font:900 23px Orbitron,sans-serif;color:#00e5ff;text-shadow:0 0 12px #00e5ff}.nr-stage{position:relative;height: min(62vw,520px);min-height:300px;overflow:hidden;border:1px solid rgba(192,0,255,.65);border-radius:15px;background:#050817;box-shadow:inset 0 0 35px #090d2a}.nr-stage canvas{display:block;width:100%;height:100%}.nr-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;background:rgba(4,6,22,.65);backdrop-filter:blur(3px);color:#dceaff}.nr-overlay.hidden{display:none}.nr-title{font:900 clamp(27px,6vw,52px) Orbitron,sans-serif;color:white;text-shadow:0 0 10px #00e5ff,0 0 25px #c000ff}.nr-title span{color:#ff00d4}.nr-overlay p{max-width:480px;color:#b9c8e6;margin:12px 0 20px}.nr-overlay small{margin-top:14px;color:#8fa5ce;font-size:11px}.nr-btn,.nr-controls button{padding:12px 18px;border:1px solid #00e5ff;border-radius:10px;background:linear-gradient(100deg,rgba(0,229,255,.25),rgba(192,0,255,.3));color:white;font:800 11px Orbitron,sans-serif;box-shadow:0 0 15px rgba(0,229,255,.2)}.nr-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px 0 5px}.nr-controls button{min-width:105px}.nr-message{text-align:center;color:#00e5ff;font-size:12px;min-height:20px}@media(max-width:520px){.nr-stage{height:115vw;min-height:330px}.nr-hud b{font-size:18px}.nr-controls button{flex:1;min-width:0;padding:13px 5px;font-size:9px}}
+
+</style>
 
 <style id="neon-vault-theme">
 :root{--vault-cyan:#00E5FF;--vault-purple:#C000FF;--vault-magenta:#FF00D4;--vault-bg:#080B1C}
@@ -317,7 +320,7 @@ header{background:rgba(5,8,24,.92)!important;border-color:rgba(0,229,255,.28)!im
                         ИГРАТЬ СЕЙЧАС
                     </button>
                 </div>
-                <div class="vault-teaser-card"><div class="vault-teaser-art">🏎️</div><div class="vault-teaser-copy"><span>СКОРО · ДЕМО</span><h3>NIGHT RUNNER</h3><p>Аркадная гонка в неоновом городе</p></div><span class="vault-teaser-pill">ПРЕДПРОСМОТР</span></div>
+                <button class="vault-teaser-card text-left cursor-pointer" onclick="switchGame('nightrunner')"><div class="vault-teaser-art">🏎️</div><div class="vault-teaser-copy"><span>АРКАДА · 3D ДЕМО</span><h3>NIGHT RUNNER</h3><p>Уклоняйся от препятствий в неоновом городе</p></div><span class="vault-teaser-pill">ИГРАТЬ →</span></button>
             </div>
             <div class="vault-disclaimer"><span>〰〰</span> 🎮 &nbsp; ТОЛЬКО ДЛЯ РАЗВЛЕЧЕНИЯ · БЕЗ РЕАЛЬНЫХ ДЕНЕГ · БЕЗ ДЕНЕЖНЫХ ПРИЗОВ <span>〰〰</span></div>
         </div>
@@ -333,7 +336,7 @@ header{background:rgba(5,8,24,.92)!important;border-color:rgba(0,229,255,.28)!im
                 <button class="vault-game-panel" onclick="switchGame('blackjack')"><span class="vault-panel-icon">♠️</span><b>BLACKJACK 21</b><small>Играй против дилера</small><em>ОТКРЫТЬ ИГРУ →</em></button>
                 <button class="vault-game-panel" onclick="switchGame('holdem')"><span class="vault-panel-icon">♦️</span><b>NEON HOLDEM</b><small>Демо карточного стола</small><em>ОТКРЫТЬ ИГРУ →</em></button>
                 <button class="vault-game-panel" onclick="switchGame('plinko')"><span class="vault-panel-icon">🔮</span><b>PLINKO</b><small>Аркадная игра с физикой</small><em>ОТКРЫТЬ ИГРУ →</em></button>
-                <article class="vault-game-panel vault-coming"><span class="vault-panel-icon">🏎️</span><b>NIGHT RUNNER</b><small>Скоро появится</small><em>ПРЕДПРОСМОТР ONLY</em></article>
+                <button class="vault-game-panel" onclick="switchGame('nightrunner')"><span class="vault-panel-icon">🏎️</span><b>NIGHT RUNNER 3D</b><small>Неоновая гонка с видом от третьего лица</small><em>ЗАПУСТИТЬ →</em></button>
             </div>
         </section>
 
@@ -361,6 +364,21 @@ header{background:rgba(5,8,24,.92)!important;border-color:rgba(0,229,255,.28)!im
         <section id="vault-about-panel" class="vault-page-panel hidden space-y-6">
             <div class="vault-section-heading"><span></span><h2>О NEON VAULT</h2><small>ПОГРУЗИСЬ В НЕОНОВУЮ НОЧЬ</small></div>
             <div class="vault-info-panel"><div class="vault-panel-icon">♠</div><h3>ДОБРО ПОЖАЛОВАТЬ В АРКАДУ</h3><p>NEON VAULT — демо-аркада в стиле киберпанк с мини-играми, неоновым оформлением и виртуальным балансом очков.</p><div class="vault-about-features"><span>✦ ТОЛЬКО ВИРТУАЛЬНЫЕ КРЕДИТЫ</span><span>✦ БЕЗ ИГРЫ НА РЕАЛЬНЫЕ ДЕНЬГИ</span><span>✦ БЕЗ ДЕНЕЖНЫХ ПРИЗОВ</span></div></div>
+        </section>
+
+        <!-- NIGHT RUNNER 3D -->
+        <section id="game-nightrunner" class="hidden space-y-5">
+            <div class="flex items-center justify-between gap-3 bg-cybercard p-4 rounded-xl border border-cyberneon/30">
+                <button onclick="returnToLobby()" class="text-cyberneon hover:text-white font-orbitron font-semibold text-sm">← НАЗАД В ЛОББИ</button>
+                <h2 class="font-orbitron text-lg sm:text-xl font-bold text-white"><span class="text-cyberneon">NIGHT RUNNER</span> 3D</h2>
+                <span class="text-xs text-fuchsia-300 font-bold">АРКАДА</span>
+            </div>
+            <div class="nr-shell">
+                <div class="nr-hud"><div><small>СЧЁТ</small><b id="nr-score">0</b></div><div><small>РЕКОРД</small><b id="nr-best">0</b></div><div><small>СКОРОСТЬ</small><b id="nr-speed">1.0x</b></div></div>
+                <div class="nr-stage"><canvas id="nr-canvas" aria-label="Игра Night Runner 3D"></canvas><div id="nr-overlay" class="nr-overlay"><div class="nr-title">NIGHT RUNNER <span>3D</span></div><p>Уклоняйся от машин и барьеров. Чем дольше едешь, тем быстрее становится трасса.</p><button class="nr-btn" onclick="nrStart()">НАЧАТЬ ЗАЕЗД</button><small>← → или A / D · На телефоне используй кнопки снизу</small></div></div>
+                <div class="nr-controls"><button onclick="nrMove(-1)" aria-label="Влево">◀ ВЛЕВО</button><button id="nr-pause" onclick="nrTogglePause()">ПАУЗА</button><button onclick="nrMove(1)" aria-label="Вправо">ВПРАВО ▶</button></div>
+                <p id="nr-message" class="nr-message">Избегай препятствий и набирай очки.</p>
+            </div>
         </section>
 
         <!-- SLOTS GAME -->
@@ -739,7 +757,7 @@ header{background:rgba(5,8,24,.92)!important;border-color:rgba(0,229,255,.28)!im
             document.getElementById(target).classList.remove('hidden');
             document.querySelectorAll('[data-vault-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.vaultTab === name));
             if (name === 'tournaments') renderNeonCup();
-            ['slots','mines','moreless','blackjack','holdem','roulette','plinko'].forEach(g => document.getElementById('game-' + g).classList.add('hidden'));
+            ['slots','mines','moreless','blackjack','holdem','roulette','plinko','nightrunner'].forEach(g => document.getElementById('game-' + g).classList.add('hidden'));
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -753,6 +771,7 @@ header{background:rgba(5,8,24,.92)!important;border-color:rgba(0,229,255,.28)!im
             document.getElementById('game-holdem').classList.add('hidden');
             document.getElementById('game-roulette').classList.add('hidden');
             document.getElementById('game-plinko').classList.add('hidden');
+            document.getElementById('game-nightrunner').classList.add('hidden');
 
             document.getElementById('game-' + gameName).classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -760,6 +779,7 @@ header{background:rgba(5,8,24,.92)!important;border-color:rgba(0,229,255,.28)!im
             if (gameName === 'mines') initMinesGrid();
             if (gameName === 'moreless') initCardHighLow();
             if (gameName === 'plinko') initPlinko();
+            if (gameName === 'nightrunner') nrInit();
         }
 
         function returnToLobby() {
@@ -770,6 +790,8 @@ header{background:rgba(5,8,24,.92)!important;border-color:rgba(0,229,255,.28)!im
             document.getElementById('game-holdem').classList.add('hidden');
             document.getElementById('game-roulette').classList.add('hidden');
             document.getElementById('game-plinko').classList.add('hidden');
+            document.getElementById('game-nightrunner').classList.add('hidden');
+            nrStop();
             document.getElementById('lobby-view').classList.remove('hidden');
             document.querySelectorAll('[data-vault-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.vaultTab === 'home'));
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1517,6 +1539,64 @@ header{background:rgba(5,8,24,.92)!important;border-color:rgba(0,229,255,.28)!im
                 }
             }, 90);
         }
+
+        // --- NIGHT RUNNER: perspective 3D-style endless arcade racer ---
+        let nrCanvas=null,nrCtx=null,nrRAF=0,nrRunning=false,nrPaused=false,nrLast=0,nrSpawn=0,nrDistance=0,nrScore=0,nrScoreFloat=0,nrLane=1,nrObstacles=[],nrRoadMarks=0,nrBest=0,nrSafeStart=0;
+        function nrInit(){nrCanvas=document.getElementById('nr-canvas');if(!nrCanvas)return;nrCtx=nrCanvas.getContext('2d');nrResize();nrBest=Number(localStorage.getItem('nv_nightrunner_best')||0);document.getElementById('nr-best').textContent=nrBest;nrDraw(0);}
+        function nrResize(){if(!nrCanvas)return;const r=nrCanvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);const w=Math.max(1,Math.floor(r.width)),h=Math.max(1,Math.floor(r.height));nrCanvas.width=Math.max(1,Math.floor(w*d));nrCanvas.height=Math.max(1,Math.floor(h*d));nrCtx.setTransform(d,0,0,d,0,0);nrDraw(0);}
+        function nrProject(z){const w=nrCanvas.clientWidth,h=nrCanvas.clientHeight;const t=Math.max(0,Math.min(1,z));return {y:h*.28+t*t*h*.78,half:Math.max(5,w*(.08+.38*t)),center:w/2};}
+        function nrDraw(dt){if(!nrCtx||!nrCanvas)return;const c=nrCtx,w=nrCanvas.clientWidth,h=nrCanvas.clientHeight;if(!w||!h)return;c.clearRect(0,0,w,h);
+          const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#080b2b');sky.addColorStop(.55,'#17104a');sky.addColorStop(1,'#050817');c.fillStyle=sky;c.fillRect(0,0,w,h);
+          // neon skyline and distant glow
+          c.fillStyle='rgba(192,0,255,.18)';c.beginPath();c.arc(w*.5,h*.27,h*.16,0,Math.PI*2);c.fill();
+          for(let i=0;i<24;i++){const bw=w/22, x=i*bw, bh=h*(.10+((i*17)%11)/100);c.fillStyle=i%2?'#101b49':'#15103c';c.fillRect(x,h*.38-bh,bw*.78,bh);c.fillStyle='#00e5ff';for(let yy=h*.38-bh+7;yy<h*.38-5;yy+=12)if((i+Math.floor(yy))%3===0){c.fillRect(x+5,yy,2,4);c.fillRect(x+12,yy,2,4);}}
+          // road trapezoid
+          const topY=h*.32,bottomY=h*1.02,topW=w*.08,bottomW=w*.48;c.fillStyle='#080d24';c.beginPath();c.moveTo(w/2-topW,topY);c.lineTo(w/2+topW,topY);c.lineTo(w/2+bottomW,bottomY);c.lineTo(w/2-bottomW,bottomY);c.closePath();c.fill();
+          c.strokeStyle='#00e5ff';c.lineWidth=2;c.shadowColor='#00e5ff';c.shadowBlur=12;c.beginPath();c.moveTo(w/2-topW,topY);c.lineTo(w/2-bottomW,bottomY);c.moveTo(w/2+topW,topY);c.lineTo(w/2+bottomW,bottomY);c.stroke();c.shadowBlur=0;
+          // lane dashes scrolling toward player
+          for(let i=0;i<12;i++){let z=((i/12+nrRoadMarks)%1),p=nrProject(z),dashH=4+z*18;for(let lane=-1;lane<=1;lane++){let x=w/2+lane*p.half*.48;c.fillStyle='rgba(0,229,255,'+(.25+z*.65)+')';c.fillRect(x-1,p.y-dashH/2,2,dashH);}}
+          // horizon rails
+          for(let side of [-1,1]){c.strokeStyle='#c000ff';c.lineWidth=2;c.beginPath();c.moveTo(w/2+side*topW,topY);c.lineTo(w/2+side*bottomW,bottomY);c.stroke();}
+          // Traffic obstacles grow as they approach the player, moving from the horizon toward the foreground.
+          nrObstacles.forEach(o=>{const p=nrProject(o.z),x=w/2+(o.lane-1)*p.half*.48,size=10+o.z*48;c.save();c.translate(x,p.y);c.shadowColor=o.type===0?'#ff00d4':'#00e5ff';c.shadowBlur=10+o.z*12;
+            if(o.type===0){ // oncoming neon car
+              c.fillStyle='#17133f';c.beginPath();c.moveTo(-size*.55,0);c.lineTo(-size*.46,-size*.48);c.lineTo(-size*.27,-size*.82);c.lineTo(size*.27,-size*.82);c.lineTo(size*.46,-size*.48);c.lineTo(size*.55,0);c.closePath();c.fill();c.strokeStyle='#ff00d4';c.lineWidth=Math.max(1,size*.045);c.stroke();
+              c.fillStyle='#00e5ff';c.fillRect(-size*.25,-size*.67,size*.5,size*.17);c.fillStyle='#ff00d4';c.fillRect(-size*.48,-size*.12,size*.18,size*.09);c.fillRect(size*.30,-size*.12,size*.18,size*.09);
+            }else{ // glowing road barrier
+              c.fillStyle='#092b48';c.fillRect(-size*.52,-size*.62,size*1.04,size*.62);c.strokeStyle='#00e5ff';c.lineWidth=Math.max(1,size*.05);c.strokeRect(-size*.52,-size*.62,size*1.04,size*.62);c.fillStyle='#ff00d4';c.fillRect(-size*.4,-size*.43,size*.8,size*.13);c.fillStyle='#00e5ff';c.fillRect(-size*.4,-size*.18,size*.8,size*.08);
+            }c.restore();});
+          // player car
+          const px=w/2+(nrLane-1)*bottomW*.48,py=h*.84,carW=Math.min(76,w*.18),carH=carW*.78;c.save();c.translate(px,py);c.shadowColor='#00e5ff';c.shadowBlur=22;c.fillStyle='#101b52';c.beginPath();c.moveTo(-carW*.5,carH*.38);c.lineTo(-carW*.42,-carH*.05);c.lineTo(-carW*.22,-carH*.48);c.lineTo(carW*.22,-carH*.48);c.lineTo(carW*.42,-carH*.05);c.lineTo(carW*.5,carH*.38);c.closePath();c.fill();c.strokeStyle='#00e5ff';c.lineWidth=2;c.stroke();c.fillStyle='#b9faff';c.fillRect(-carW*.22,-carH*.35,carW*.44,carH*.18);c.fillStyle='#ff00d4';c.fillRect(-carW*.38,carH*.2,carW*.18,carH*.08);c.fillRect(carW*.2,carH*.2,carW*.18,carH*.08);c.restore();
+        }
+        function nrStart(){nrInit();nrObstacles=[];nrLane=1;nrScore=0;nrScoreFloat=0;nrDistance=0;nrSpawn=2.2;nrSafeStart=2.8;nrRoadMarks=0;nrRunning=true;nrPaused=false;nrLast=performance.now();document.getElementById('nr-score').textContent='0';document.getElementById('nr-speed').textContent='1.0x';document.getElementById('nr-overlay').classList.add('hidden');document.getElementById('nr-message').textContent='Заезд начался! Первые секунды безопасны — приготовься.';document.getElementById('nr-pause').textContent='ПАУЗА';cancelAnimationFrame(nrRAF);nrRAF=requestAnimationFrame(nrLoop);}
+        function nrLoop(now){if(!nrRunning)return;if(nrPaused){nrRAF=requestAnimationFrame(nrLoop);return;}const dt=Math.min((now-nrLast)/1000,.04);nrLast=now;const speed=1+Math.min(nrScore/500,2.2);nrDistance+=dt*speed;nrRoadMarks=(nrRoadMarks+dt*speed*.55)%1;nrSpawn-=dt;nrSafeStart=Math.max(0,nrSafeStart-dt);
+          // Give the player time to react: the first obstacle appears after a short safe opening.
+          if(nrSpawn<=0){let lane=Math.floor(Math.random()*3);if(nrSafeStart>0&&lane===nrLane)lane=(lane+1+Math.floor(Math.random()*2))%3;nrObstacles.push({lane,z:0,type:Math.random()<.55?0:1});nrSpawn=Math.max(1.05,1.9-nrScore/1800)*(0.85+Math.random()*.3);}
+          nrObstacles.forEach(o=>o.z+=dt*(.20+speed*.075));nrObstacles=nrObstacles.filter(o=>o.z<1.12);
+          // Precise collision: game ends only when the visible obstacle bounds
+          // actually overlap the player's car bounds (not merely because lanes match).
+          const cw=Math.min(76,nrCanvas.clientWidth*.18), ch=cw*.78;
+          const playerX=nrCanvas.clientWidth/2+(nrLane-1)*nrCanvas.clientWidth*.48*.48;
+          const playerY=nrCanvas.clientHeight*.84;
+          const playerBox={left:playerX-cw*.43,right:playerX+cw*.43,top:playerY-ch*.40,bottom:playerY+ch*.30};
+          const hit=nrObstacles.some(o=>{
+            const pr=nrProject(o.z), size=10+o.z*48;
+            const ox=nrCanvas.clientWidth/2+(o.lane-1)*pr.half*.48;
+            const obstacleBox={left:ox-size*.46,right:ox+size*.46,top:pr.y-size*.76,bottom:pr.y-size*.04};
+            return obstacleBox.right>=playerBox.left && obstacleBox.left<=playerBox.right &&
+                   obstacleBox.bottom>=playerBox.top && obstacleBox.top<=playerBox.bottom;
+          });
+          if(hit){nrDraw(dt);nrEnd();return;}
+          // Keep fractional points between frames so the score increases smoothly instead of rounding to zero every frame.
+          nrScoreFloat+=dt*12*speed;nrScore=Math.floor(nrScoreFloat);document.getElementById('nr-score').textContent=nrScore;document.getElementById('nr-speed').textContent=speed.toFixed(1)+'x';nrDraw(dt);nrRAF=requestAnimationFrame(nrLoop);}
+        function nrEnd(){nrRunning=false;cancelAnimationFrame(nrRAF);if(nrScore>nrBest){nrBest=nrScore;try{localStorage.setItem('nv_nightrunner_best',String(nrBest));}catch(e){}document.getElementById('nr-best').textContent=nrBest;}document.getElementById('nr-message').textContent='Заезд завершён. Твой результат: '+nrScore+' очков.';const ov=document.getElementById('nr-overlay');ov.classList.remove('hidden');ov.innerHTML='<div class="nr-title">ЗАЕЗД <span>ЗАВЕРШЁН</span></div><p>Твой результат: <b style="color:#00e5ff">'+nrScore+'</b> очков · Рекорд: <b style="color:#ff00d4">'+nrBest+'</b></p><button class="nr-btn" onclick="nrStart()">ЕЩЁ РАЗ</button><small>Попробуй продержаться дольше!</small>';}
+        function nrMove(dir){if(!nrRunning||nrPaused)return;nrLane=Math.max(0,Math.min(2,nrLane+dir));}
+        function nrTogglePause(){if(!nrRunning)return;nrPaused=!nrPaused;document.getElementById('nr-pause').textContent=nrPaused?'ПРОДОЛЖИТЬ':'ПАУЗА';document.getElementById('nr-message').textContent=nrPaused?'Пауза':'Заезд продолжается';if(!nrPaused)nrLast=performance.now();}
+        function nrStop(){nrRunning=false;nrPaused=false;cancelAnimationFrame(nrRAF);}
+        window.addEventListener('keydown',e=>{if(document.getElementById('game-nightrunner')?.classList.contains('hidden'))return;if(['ArrowLeft','a','A'].includes(e.key)){e.preventDefault();nrMove(-1);}if(['ArrowRight','d','D'].includes(e.key)){e.preventDefault();nrMove(1);}if(e.key===' '){e.preventDefault();nrTogglePause();}});
+        let nrTouchX=null;document.addEventListener('touchstart',e=>{if(!e.target.closest('#game-nightrunner'))return;nrTouchX=e.touches[0].clientX;},{passive:true});document.addEventListener('touchend',e=>{if(nrTouchX===null||!e.target.closest('#game-nightrunner'))return;const dx=e.changedTouches[0].clientX-nrTouchX;if(Math.abs(dx)>25)nrMove(dx>0?1:-1);nrTouchX=null;},{passive:true});
+        window.addEventListener('resize',()=>{if(!document.getElementById('game-nightrunner')?.classList.contains('hidden'))nrResize();});
+
         updateBalanceDisplay();
     </script>
 </body>
