@@ -2,10 +2,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Etazh Games Casino - Cyberpunk Edition</title>
+    <title>NEON VAULT — Неоновая киберпанк-аркада</title>
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -82,6 +81,63 @@
             background: #00ffcc;
         }
     </style>
+
+<style id="neon-vault-theme">
+:root{--vault-cyan:#00E5FF;--vault-purple:#C000FF;--vault-magenta:#FF00D4;--vault-bg:#080B1C}
+body{background:var(--vault-bg)!important;color:#edf6ff!important;background-image:radial-gradient(ellipse at 15% 10%,rgba(0,229,255,.10),transparent 32%),radial-gradient(ellipse at 85% 15%,rgba(192,0,255,.12),transparent 35%)!important}
+.cyber-grid{background-image:linear-gradient(90deg,rgba(0,229,255,.025) 1px,transparent 1px),linear-gradient(rgba(192,0,255,.025) 1px,transparent 1px)!important;background-size:38px 38px!important}
+header{background:rgba(5,8,24,.92)!important;border-color:rgba(0,229,255,.28)!important;box-shadow:0 8px 35px rgba(0,0,0,.35)}
+.neon-border-pink{border-color:rgba(192,0,255,.8)!important;box-shadow:0 0 18px rgba(192,0,255,.25),inset 0 0 14px rgba(192,0,255,.10)!important}
+.neon-border-cyan{border-color:rgba(0,229,255,.85)!important;box-shadow:0 0 18px rgba(0,229,255,.24),inset 0 0 14px rgba(0,229,255,.10)!important}
+.neon-text-gradient{background:linear-gradient(100deg,#00E5FF,#C000FF,#FF00D4,#00E5FF)!important;background-size:250% 250%!important}
+.vault-hero{min-height:340px;background:#090b20 url('neon-vault-hero.png') center 47%/cover no-repeat;box-shadow:0 0 35px rgba(0,229,255,.13),0 0 55px rgba(192,0,255,.12)}
+.vault-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,7,22,.96) 0%,rgba(4,7,22,.82) 34%,rgba(4,7,22,.22) 70%,rgba(4,7,22,.05) 100%),linear-gradient(0deg,rgba(5,7,20,.3),transparent 45%)}
+.vault-kicker{font:700 12px Orbitron,sans-serif;letter-spacing:.28em;color:var(--vault-cyan);text-shadow:0 0 14px var(--vault-cyan)}
+.vault-title{font:900 clamp(2.5rem,6vw,4.6rem)/.98 Orbitron,sans-serif;letter-spacing:-.04em;color:#f4f7ff;font-style:italic;text-shadow:0 4px 24px rgba(0,0,0,.7)}
+.vault-title span{display:inline-block;margin-top:8px;background:linear-gradient(100deg,#00E5FF 4%,#00E5FF 34%,#C000FF 65%,#FF00D4 100%);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 15px rgba(192,0,255,.45))}
+.vault-cta{padding:13px 25px;border:2px solid var(--vault-cyan);border-radius:999px;color:#eaffff;font:800 15px Orbitron,sans-serif;letter-spacing:.06em;background:rgba(0,229,255,.12);box-shadow:0 0 18px rgba(0,229,255,.45),inset 0 0 15px rgba(0,229,255,.12);transition:.2s}
+.vault-cta:hover{background:var(--vault-cyan);color:#06101e;transform:translateY(-2px)}.vault-cta span{color:var(--vault-magenta);margin-left:12px}
+.vault-hero-tag{position:absolute;right:22px;bottom:18px;color:#d9caff;font:700 10px Orbitron,sans-serif;letter-spacing:.2em;text-shadow:0 0 12px var(--vault-purple)}
+.vault-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vault-categories button{padding:16px 10px;border:1px solid rgba(192,0,255,.3);border-radius:15px;background:linear-gradient(135deg,rgba(20,24,58,.94),rgba(10,13,34,.96));color:#d7e4ff;font:700 12px Orbitron,sans-serif;letter-spacing:.04em;transition:.2s}
+.vault-categories button:hover,.vault-categories button.active{border-color:var(--vault-cyan);color:#fff;box-shadow:0 0 17px rgba(0,229,255,.25);background:linear-gradient(135deg,rgba(0,229,255,.16),rgba(192,0,255,.10))}
+.vault-section-heading{display:flex;align-items:center;gap:14px;padding:3px 0;color:#e9f3ff}.vault-section-heading>span{width:7px;height:30px;background:linear-gradient(var(--vault-magenta),var(--vault-purple));box-shadow:0 0 14px var(--vault-magenta)}
+.vault-section-heading h2{font:800 clamp(17px,2.5vw,24px) Orbitron,sans-serif;font-style:italic;letter-spacing:.08em}.vault-section-heading small{margin-left:auto;color:var(--vault-cyan);font:700 10px Orbitron,sans-serif;letter-spacing:.06em}.vault-old-intro{display:none}
+#vault-games ~ .grid > .group{background:linear-gradient(145deg,rgba(20,22,54,.98),rgba(7,10,28,.98))!important;border:1px solid rgba(0,229,255,.42)!important;border-radius:19px!important;box-shadow:0 0 18px rgba(0,229,255,.08);padding:12px!important;overflow:hidden}
+#vault-games ~ .grid > .group:hover{border-color:var(--vault-magenta)!important;box-shadow:0 0 25px rgba(192,0,255,.22)!important;transform:translateY(-3px)}#vault-games ~ .grid > .group h3{font-family:Orbitron,sans-serif!important;letter-spacing:.03em}
+#vault-games ~ .grid > .group button{border-radius:999px!important;background:linear-gradient(100deg,rgba(192,0,255,.22),rgba(0,229,255,.13))!important;border:1px solid var(--vault-purple)!important;color:#fff!important;box-shadow:0 0 12px rgba(192,0,255,.22)}
+.vault-teaser-card{position:relative;min-height:250px;border:1px solid rgba(192,0,255,.55);border-radius:19px;overflow:hidden;background:radial-gradient(circle at 70% 30%,rgba(192,0,255,.3),transparent 40%),linear-gradient(145deg,#11183c,#080b1c);display:flex;flex-direction:column;justify-content:flex-end;padding:18px;box-shadow:0 0 18px rgba(192,0,255,.10)}
+.vault-teaser-art{position:absolute;inset:0 0 35px;display:grid;place-items:center;font-size:clamp(70px,12vw,120px);filter:drop-shadow(0 0 20px #00E5FF);background:linear-gradient(135deg,transparent,rgba(0,229,255,.08))}
+.vault-teaser-copy{position:relative;z-index:1}.vault-teaser-copy span,.vault-teaser-pill{font:700 9px Orbitron,sans-serif;letter-spacing:.12em;color:var(--vault-cyan)}.vault-teaser-copy h3{font:900 17px Orbitron,sans-serif;color:white;margin:5px 0}.vault-teaser-copy p{font-size:12px;color:#a9b7d4}
+.vault-teaser-pill{position:absolute;top:12px;left:12px;border:1px solid var(--vault-cyan);border-radius:20px;padding:5px 9px;background:rgba(0,0,0,.5)}
+.vault-disclaimer{display:flex;align-items:center;justify-content:center;gap:18px;padding:13px 16px;border:1px solid rgba(192,0,255,.8);border-radius:999px;color:#d9e7ff;background:rgba(13,14,40,.9);font:700 11px Orbitron,sans-serif;letter-spacing:.14em;text-align:center;box-shadow:0 0 18px rgba(192,0,255,.15)}.vault-disclaimer span{color:var(--vault-cyan);letter-spacing:.08em}
+#auth-modal>div{background:#10132d!important;border:1px solid rgba(0,229,255,.8)!important;box-shadow:0 0 35px rgba(0,229,255,.2),0 0 60px rgba(192,0,255,.12)}input{background:#080b1c!important;border-color:rgba(0,229,255,.35)!important}footer{border-color:rgba(192,0,255,.3)!important;background:rgba(5,8,24,.94)!important}
+.vault-top-nav{display:flex;align-items:center;gap:7px;padding:6px;border:1px solid rgba(192,0,255,.3);border-radius:14px;background:rgba(10,13,34,.78)}
+.vault-top-nav button{padding:10px 12px;border:1px solid transparent;border-radius:10px;color:#c8d6f2;font:700 10px Orbitron,sans-serif;letter-spacing:.04em;white-space:nowrap;transition:.2s}
+.vault-top-nav button:hover,.vault-top-nav button.active{color:white;border-color:var(--vault-cyan);background:rgba(0,229,255,.12);box-shadow:0 0 14px rgba(0,229,255,.2)}
+.vault-page-panel{min-height:55vh;padding:22px;border:1px solid rgba(0,229,255,.3);border-radius:24px;background:linear-gradient(145deg,rgba(15,20,52,.96),rgba(7,10,28,.98));box-shadow:0 0 28px rgba(0,229,255,.07),inset 0 0 25px rgba(192,0,255,.04)}
+.vault-panel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.vault-game-panel,.vault-info-panel{min-height:190px;padding:22px;border:1px solid rgba(0,229,255,.4);border-radius:18px;background:linear-gradient(145deg,rgba(22,28,67,.96),rgba(9,12,34,.98));display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;box-shadow:0 0 16px rgba(0,229,255,.08);transition:.22s}
+.vault-game-panel:hover{transform:translateY(-4px);border-color:var(--vault-magenta);box-shadow:0 0 24px rgba(192,0,255,.25)}
+.vault-panel-icon{font-size:34px;line-height:1.2;filter:drop-shadow(0 0 12px var(--vault-cyan))}
+.vault-game-panel b,.vault-info-panel h3{font:800 14px Orbitron,sans-serif;color:#fff;letter-spacing:.04em}
+.vault-game-panel small,.vault-info-panel p{font-size:14px;color:#aab9d8}
+.vault-game-panel em{margin-top:auto;color:var(--vault-cyan);font:700 10px Orbitron,sans-serif;font-style:normal;letter-spacing:.08em}
+.vault-coming{opacity:.8;border-color:rgba(192,0,255,.45)}
+.vault-info-panel{min-height:230px;justify-content:center;align-items:center;text-align:center;padding:30px}
+.vault-info-panel p{max-width:650px;line-height:1.7}
+.vault-status{margin-top:8px;padding:9px 14px;border:1px solid rgba(0,229,255,.4);border-radius:30px;color:var(--vault-cyan);font:700 9px Orbitron,sans-serif;letter-spacing:.08em;text-align:center}
+.vault-two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vault-about-features{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
+.vault-about-features span{padding:9px 12px;border:1px solid rgba(192,0,255,.45);border-radius:20px;color:#e5d9ff;font:700 9px Orbitron,sans-serif}
+@media(max-width:900px){.vault-top-nav{flex-wrap:wrap;justify-content:center}.vault-panel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.vault-page-panel{padding:14px}.vault-panel-grid,.vault-two-col{grid-template-columns:1fr}.vault-top-nav button{font-size:9px;padding:8px}.vault-game-panel{min-height:155px}}
+@media(max-width:700px){.vault-hero{min-height:330px;background-position:58% center}.vault-hero-shade{background:linear-gradient(90deg,rgba(4,7,22,.92),rgba(4,7,22,.58)),linear-gradient(0deg,rgba(5,7,20,.3),transparent)}.vault-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.vault-categories button{font-size:10px;padding:13px 6px}.vault-disclaimer{font-size:8px;letter-spacing:.05em;gap:6px}.vault-hero-tag{font-size:8px}}
+
+.vault-tourney-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px;border:1px solid rgba(192,0,255,.65);border-radius:20px;background:radial-gradient(circle at 85% 45%,rgba(192,0,255,.22),transparent 28%),linear-gradient(120deg,rgba(0,229,255,.12),rgba(12,15,42,.96) 55%,rgba(192,0,255,.12));box-shadow:0 0 24px rgba(192,0,255,.12)}.vault-tourney-hero h3{font:900 clamp(18px,3vw,28px) Orbitron,sans-serif;color:#fff;margin:9px 0}.vault-tourney-hero p{max-width:720px;color:#b8c7e5;line-height:1.6}.vault-tourney-kicker{font:700 10px Orbitron,sans-serif;letter-spacing:.16em;color:var(--vault-cyan)}.vault-tourney-emblem{font-size:76px;filter:drop-shadow(0 0 20px var(--vault-magenta))}.vault-tourney-card{min-height:240px}.vault-tourney-btn{padding:12px 20px;border:1px solid var(--vault-cyan);border-radius:10px;background:linear-gradient(100deg,rgba(0,229,255,.22),rgba(192,0,255,.22));color:#fff;font:800 11px Orbitron,sans-serif;letter-spacing:.08em;box-shadow:0 0 15px rgba(0,229,255,.17);transition:.2s}.vault-tourney-btn:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(0,229,255,.35)}.vault-tourney-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.vault-tourney-btn-alt{border-color:var(--vault-purple)}.vault-tourney-stat{display:flex;align-items:baseline;gap:10px}.vault-tourney-stat strong{font:900 42px Orbitron,sans-serif;color:var(--vault-cyan);text-shadow:0 0 16px rgba(0,229,255,.55)}.vault-tourney-stat span{font:700 9px Orbitron,sans-serif;color:#aab9d8}.vault-tourney-game{align-items:stretch;text-align:left;min-height:0}.vault-tourney-game-head{display:flex;align-items:center;justify-content:space-between;gap:15px;width:100%}.vault-tourney-game-head h3{font:800 16px Orbitron,sans-serif;color:white}.vault-tourney-game-head p{font-size:13px}.vault-tourney-timer{width:68px;height:68px;flex-shrink:0;border:2px solid var(--vault-magenta);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(255,0,212,.2)}.vault-tourney-timer span{font:900 24px Orbitron,sans-serif;color:white}.vault-tourney-timer small{font:700 8px Orbitron,sans-serif;color:var(--vault-cyan)}.vault-tourney-scoreline{display:flex;justify-content:space-between;color:#aebcdb;font:700 10px Orbitron,sans-serif}.vault-tourney-scoreline b{color:var(--vault-cyan);font-size:15px}.vault-tourney-arena{position:relative;min-height:230px;border:1px dashed rgba(0,229,255,.5);border-radius:16px;overflow:hidden;background:radial-gradient(circle at center,rgba(0,229,255,.12),transparent 50%),linear-gradient(135deg,#080b1c,#111437);display:grid;place-items:center}.vault-tourney-idle{font:800 14px Orbitron,sans-serif;letter-spacing:.12em;color:#8394bd}.vault-tourney-target{position:absolute;width:62px;height:62px;border-radius:50%;border:2px solid white;background:radial-gradient(circle,#fff 0 8%,#00e5ff 10% 28%,#c000ff 48%,#080b1c 70%);color:white;font-size:27px;box-shadow:0 0 15px #00e5ff,0 0 30px #c000ff;cursor:pointer;animation:targetPulse .8s infinite alternate}.vault-tourney-target.hidden{display:none}@keyframes targetPulse{to{transform:scale(.88);filter:brightness(1.5)}}.vault-tourney-message{text-align:center;color:var(--vault-cyan);font-weight:700;min-height:22px}.vault-leaderboard-wrap{align-items:stretch;text-align:left;min-height:0}.vault-leaderboard-wrap .vault-section-heading{width:100%}.vault-leaderboard{width:100%;display:grid;gap:7px}.vault-leader-row{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;padding:10px 13px;border:1px solid rgba(0,229,255,.16);border-radius:10px;background:rgba(5,9,29,.65);font-size:13px}.vault-leader-row.me{border-color:var(--vault-magenta);background:rgba(192,0,255,.1)}.vault-leader-rank{font:800 12px Orbitron,sans-serif;color:var(--vault-cyan)}.vault-leader-name{color:#e7edff;font-weight:700}.vault-leader-score{font:800 12px Orbitron,sans-serif;color:var(--vault-cyan)}.vault-local-note{font-size:11px;color:#8394bd;margin-top:12px}.vault-tourney-hero .vault-status{display:inline-block}@media(max-width:600px){.vault-tourney-hero{padding:18px}.vault-tourney-emblem{font-size:48px}.vault-tourney-game{padding:18px}.vault-tourney-arena{min-height:190px}.vault-tourney-game-head h3{font-size:13px}}
+
+</style>
+
 </head>
 <body class="cyber-grid min-h-screen flex flex-col justify-between selection:bg-cyberpink selection:text-white">
 
@@ -89,28 +145,35 @@
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyberpink to-cyberneon flex items-center justify-center neon-border-cyan animate-glow">
-                    <i class="fa-solid fa-dice text-cyberdark text-xl font-bold"></i>
+                    <span class="text-cyberdark text-xl font-bold">🎲</span>
                 </div>
                 <div>
                     <h1 class="font-orbitron font-black text-2xl lg:text-3xl tracking-wider text-white drop-shadow-[0_0_10px_rgba(255,0,127,0.8)]">
-                        ETAZH <span class="text-cyberneon">GAMES</span>
+                        NEON <span class="text-cyberneon">VAULT</span>
                     </h1>
                     <div class="font-orbitron text-xs font-bold tracking-[0.25em] uppercase neon-text-gradient">
-                        Smatov presents
+                        ПОГРУЗИСЬ В НЕОНОВУЮ НОЧЬ
                     </div>
                 </div>
             </div>
 
+            <nav class="vault-top-nav" aria-label="Главная навигация">
+                <button class="active" data-vault-tab="home" onclick="showVaultPanel('home')">⌂ ГЛАВНАЯ</button>
+                <button data-vault-tab="games" onclick="showVaultPanel('games')">🎮 ИГРЫ</button>
+                <button data-vault-tab="tournaments" onclick="showVaultPanel('tournaments')">🏆 ТУРНИРЫ</button>
+                <button data-vault-tab="about" onclick="showVaultPanel('about')">ⓘ О ПРОЕКТЕ</button>
+            </nav>
+
             <div class="flex items-center gap-4 bg-cybercard/90 px-5 py-2.5 rounded-xl neon-border-pink">
                 <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-wallet text-cyberneon text-lg"></i>
+                    <span class="text-cyberneon text-lg">👛</span>
                     <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Баланс:</span>
                     <span id="global-balance" class="font-orbitron font-bold text-xl text-cyberneon tracking-wide">$5,000</span>
                 </div>
                 <div class="flex items-center gap-2 border-l border-cyberpink/40 pl-4">
                     <span id="user-name" class="font-orbitron text-xs text-white"></span>
                     <button id="reset-btn" onclick="resetBalance()" class="hidden text-xs bg-cyberneon/20 text-cyberneon px-2 py-1 rounded-lg font-orbitron">+$5,000</button>
-                    <button onclick="logout()" class="text-xs bg-cyberpink/20 text-cyberpink px-2 py-1 rounded-lg font-orbitron">Шығу</button>
+                    <button onclick="logout()" class="text-xs bg-cyberpink/20 text-cyberpink px-2 py-1 rounded-lg font-orbitron">ВЫЙТИ</button>
                 </div>
             </div>
         </div>
@@ -118,38 +181,54 @@
 
     <div id="auth-modal" class="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4">
         <div class="bg-cybercard neon-border-cyan rounded-2xl p-6 w-full max-w-sm space-y-4">
-            <h2 class="font-orbitron font-bold text-xl text-white text-center">ETAZH <span class="text-cyberneon">GAMES</span></h2>
-            <p id="auth-title" class="text-center text-slate-400 text-sm">Аккаунтқа кіріңіз немесе тіркеліңіз. Ойын ақшасы (виртуалды) аккаунтта сақталады.</p>
+            <h2 class="font-orbitron font-bold text-xl text-white text-center">NEON <span class="text-cyberneon">VAULT</span></h2>
+            <p id="auth-title" class="text-center text-slate-400 text-sm">Войдите в аккаунт или зарегистрируйтесь. Виртуальные игровые очки будут сохранены в аккаунте.</p>
             <input id="auth-name" placeholder="Логин" autocomplete="username" class="w-full bg-cyberdark border border-cyberneon/40 rounded-lg px-3 py-2 text-white outline-none">
-            <input id="auth-pass" type="password" placeholder="Құпиясөз (4+ таңба)" autocomplete="current-password" class="w-full bg-cyberdark border border-cyberneon/40 rounded-lg px-3 py-2 text-white outline-none">
+            <input id="auth-pass" type="password" placeholder="Пароль (не менее 4 символов)" autocomplete="current-password" class="w-full bg-cyberdark border border-cyberneon/40 rounded-lg px-3 py-2 text-white outline-none">
             <div id="auth-error" class="text-cyberpink text-sm min-h-[1.25rem]"></div>
             <div class="flex gap-2">
-                <button onclick="doAuth('login')" class="flex-1 bg-cyberneon text-cyberdark font-orbitron font-bold py-2 rounded-lg">КІРУ</button>
-                <button onclick="doAuth('register')" class="flex-1 bg-cyberpink text-white font-orbitron font-bold py-2 rounded-lg">ТІРКЕЛУ</button>
+                <button onclick="doAuth('login')" class="flex-1 bg-cyberneon text-cyberdark font-orbitron font-bold py-2 rounded-lg">ВОЙТИ</button>
+                <button onclick="doAuth('register')" class="flex-1 bg-cyberpink text-white font-orbitron font-bold py-2 rounded-lg">РЕГИСТРАЦИЯ</button>
             </div>
-            <p class="text-[11px] text-slate-500 text-center">Тек ойын үшін. Нақты ақша жоқ. Деректер осы құрылғының браузерінде сақталады.</p>
+            <p class="text-[11px] text-slate-500 text-center">Только для развлечения. Реальных денег нет. Данные сохраняются в браузере этого устройства.</p>
         </div>
     </div>
 
     <main class="max-w-7xl mx-auto px-4 lg:px-12 py-8 flex-grow w-full">
         <!-- LOBBY VIEW -->
         <div id="lobby-view" class="space-y-8">
-            <div class="text-center space-y-3 max-w-2xl mx-auto">
+            <section class="vault-hero relative overflow-hidden rounded-[28px] border border-cyan-300/30">
+                <div class="vault-hero-shade"></div>
+                <div class="relative z-10 max-w-2xl px-6 py-12 md:px-12 md:py-16">
+                    <div class="vault-kicker">ДОБРО ПОЖАЛОВАТЬ В NEON VAULT</div>
+                    <h2 class="vault-title">ВОЙДИ В<br><span>МИР НЕОНА</span></h2>
+                    <p class="mt-4 max-w-xl text-lg md:text-xl text-slate-200">Исследуй аркаду и играй ради удовольствия. Только виртуальные очки — никаких реальных ставок.</p>
+                    <button onclick="document.getElementById('vault-games').scrollIntoView({behavior:'smooth'})" class="vault-cta mt-7">▶ &nbsp; СМОТРЕТЬ ИГРЫ <span>❯❯</span></button>
+                </div><div class="vault-hero-tag">✦ ДЕМО-АРКАДА ✦</div>
+            </section>
+            <nav class="vault-categories" aria-label="Категории игр">
+                <button class="active" onclick="document.getElementById('vault-games').scrollIntoView({behavior:'smooth'})">▦ &nbsp; ВСЕ ИГРЫ</button>
+                <button onclick="document.getElementById('vault-games').scrollIntoView({behavior:'smooth'})">🎮 &nbsp; АРКАДА</button>
+                <button onclick="document.getElementById('vault-games').scrollIntoView({behavior:'smooth'})">✦ &nbsp; ГОЛОВОЛОМКИ</button>
+                <button onclick="document.getElementById('vault-games').scrollIntoView({behavior:'smooth'})">▣ &nbsp; СЛОТЫ (ДЕМО)</button>
+            </nav>
+            <div class="vault-section-heading" id="vault-games"><span></span><h2>ПОПУЛЯРНОЕ В АРКАДЕ</h2><small>СМОТРЕТЬ ДЕМО-ИГРЫ &nbsp;›</small></div>
+            <div class="text-center space-y-3 max-w-2xl mx-auto vault-old-intro">
                 <h2 class="font-orbitron text-3xl lg:text-4xl font-extrabold text-white tracking-wide">
                     ВЫБЕРИТЕ <span class="neon-text-gradient">ИГРУ</span>
                 </h2>
-                <p class="text-slate-400 text-lg">Погрузитесь в атмосферу неона, риска и больших выигрышей. Испытайте удачу в киберпанк-пространстве Etazh Games.</p>
+                <p class="text-slate-400 text-lg">Исследуйте аркаду. Играйте ради удовольствия. Только виртуальные кредиты — никаких ставок на реальные деньги.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Slot Machine Card -->
                 <div onclick="switchGame('slots')" class="group relative bg-cybercard rounded-2xl p-6 border border-cyberneon/30 hover:border-cyberneon transition-all duration-300 hover:shadow-[0_0_25px_rgba(0,255,204,0.4)] cursor-pointer flex flex-col justify-between">
                     <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-cyberneon/10 flex items-center justify-center text-cyberneon group-hover:bg-cyberneon group-hover:text-cyberdark transition-all">
-                        <i class="fa-solid fa-slot-machine text-lg"></i>
+                        <span class="text-lg">🎰</span>
                     </div>
                     <div>
                         <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" class="w-full h-28 rounded-xl mb-4" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Слоты"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06202a"/><stop offset="1" stop-color="#0a0a12"/></linearGradient></defs><rect width="300" height="120" fill="url(#g0)"/><rect x="40" y="16" width="64" height="88" rx="10" fill="#121324" stroke="#00ffcc" stroke-width="2"/><rect x="118" y="16" width="64" height="88" rx="10" fill="#121324" stroke="#00ffcc" stroke-width="2"/><rect x="196" y="16" width="64" height="88" rx="10" fill="#121324" stroke="#00ffcc" stroke-width="2"/><text x="72" y="78" text-anchor="middle" font-size="46" font-family="Orbitron,sans-serif" font-weight="900" fill="#ff007f">7</text><polygon points="150,34 172,60 150,86 128,60" fill="#00ffcc"/><text x="228" y="78" text-anchor="middle" font-size="46" font-family="Orbitron,sans-serif" font-weight="900" fill="#ff007f">7</text></svg>
-                        <h3 class="font-orbitron font-bold text-xl text-white mb-2 group-hover:text-cyberneon transition-colors">Слоты Неона</h3>
+                        <h3 class="font-orbitron font-bold text-xl text-white mb-2 group-hover:text-cyberneon transition-colors">NEON REELS</h3>
                         <p class="text-slate-400 text-sm mb-6">Классический кибер-автомат с джекпотами и яркими комбинациями символов.</p>
                     </div>
                     <button class="w-full bg-cyberneon/10 hover:bg-cyberneon text-cyberneon hover:text-cyberdark font-orbitron font-bold py-2.5 rounded-xl border border-cyberneon/40 transition-all text-sm tracking-wider">
@@ -160,7 +239,7 @@
                 <!-- Mines Card -->
                 <div onclick="switchGame('mines')" class="group relative bg-cybercard rounded-2xl p-6 border border-cyberpink/30 hover:border-cyberpink transition-all duration-300 hover:shadow-[0_0_25px_rgba(255,0,127,0.4)] cursor-pointer flex flex-col justify-between">
                     <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-cyberpink/10 flex items-center justify-center text-cyberpink group-hover:bg-cyberpink group-hover:text-white transition-all">
-                        <i class="fa-solid fa-bomb text-lg"></i>
+                        <span class="text-lg">💣</span>
                     </div>
                     <div>
                         <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" class="w-full h-28 rounded-xl mb-4" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Сапёр"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a0518"/><stop offset="1" stop-color="#0a0a12"/></linearGradient></defs><rect width="300" height="120" fill="url(#g1)"/><rect x="28" y="13" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><rect x="70" y="13" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><polygon points="87,18 96,27 87,36 78,27" fill="#00ffcc"/><rect x="112" y="13" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><rect x="154" y="13" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><rect x="196" y="13" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><rect x="238" y="13" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><polygon points="255,18 264,27 255,36 246,27" fill="#00ffcc"/><rect x="28" y="47" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><rect x="70" y="47" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><circle cx="87" cy="62" r="10" fill="#e2e8f0"/><path d="M92 54 l5 -6" stroke="#ff007f" stroke-width="3"/><rect x="112" y="47" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><rect x="154" y="47" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><polygon points="171,52 180,61 171,70 162,61" fill="#00ffcc"/><rect x="196" y="47" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><rect x="238" y="47" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><rect x="28" y="81" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><polygon points="45,86 54,95 45,104 36,95" fill="#00ffcc"/><rect x="70" y="81" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><rect x="112" y="81" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><rect x="154" y="81" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><rect x="196" y="81" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/><polygon points="213,86 222,95 213,104 204,95" fill="#00ffcc"/><rect x="238" y="81" width="34" height="28" rx="6" fill="#1a1030" stroke="#ff007f" stroke-opacity=".5"/></svg>
@@ -175,7 +254,7 @@
                 <!-- More / Less Card (High/Low Cards) -->
                 <div onclick="switchGame('moreless')" class="group relative bg-cybercard rounded-2xl p-6 border border-emerald-500/30 hover:border-emerald-500 transition-all duration-300 hover:shadow-[0_0_25px_rgba(16,185,129,0.4)] cursor-pointer flex flex-col justify-between">
                     <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500 group-hover:text-cyberdark transition-all">
-                        <i class="fa-solid fa-clone text-lg"></i>
+                        <span class="text-lg">🃏</span>
                     </div>
                     <div>
                         <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" class="w-full h-28 rounded-xl mb-4" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Больше или меньше"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#032a1f"/><stop offset="1" stop-color="#0a0a12"/></linearGradient></defs><rect width="300" height="120" fill="url(#g2)"/><polygon points="60,50 100,50 80,18" fill="#10b981"/><polygon points="200,70 240,70 220,102" fill="#ff007f"/><rect x="115" y="16" width="70" height="88" rx="10" fill="#121324" stroke="#10b981" stroke-width="2"/><text x="150" y="76" text-anchor="middle" font-size="44" font-family="Orbitron,sans-serif" font-weight="900" fill="#fff">?</text></svg>
@@ -190,7 +269,7 @@
                 <!-- Blackjack Card -->
                 <div onclick="switchGame('blackjack')" class="group relative bg-cybercard rounded-2xl p-6 border border-purple-500/30 hover:border-purple-500 transition-all duration-300 hover:shadow-[0_0_25px_rgba(157,0,255,0.4)] cursor-pointer flex flex-col justify-between">
                     <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-400 group-hover:bg-purple-500 group-hover:text-white transition-all">
-                        <i class="fa-solid fa-diamond text-lg"></i>
+                        <span class="text-lg">💎</span>
                     </div>
                     <div>
                         <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" class="w-full h-28 rounded-xl mb-4" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Блэкджек"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d0636"/><stop offset="1" stop-color="#0a0a12"/></linearGradient></defs><rect width="300" height="120" fill="url(#g3)"/><g transform="rotate(-12 130 100)"><rect x="100" y="18" width="60" height="84" rx="8" fill="#fff"/><text x="108" y="40" font-size="20" font-family="Orbitron,sans-serif" font-weight="900" fill="#111">A</text><text x="130" y="84" text-anchor="middle" font-size="34" fill="#111">♠</text></g><g transform="rotate(10 170 100)"><rect x="140" y="18" width="60" height="84" rx="8" fill="#fff"/><text x="148" y="40" font-size="20" font-family="Orbitron,sans-serif" font-weight="900" fill="#e11d48">K</text><text x="170" y="84" text-anchor="middle" font-size="34" fill="#e11d48">♥</text></g></svg>
@@ -205,7 +284,7 @@
                 <!-- Holdem Card -->
                 <div onclick="switchGame('holdem')" class="group relative bg-cybercard rounded-2xl p-6 border border-amber-500/30 hover:border-amber-500 transition-all duration-300 hover:shadow-[0_0_25px_rgba(245,158,11,0.4)] cursor-pointer flex flex-col justify-between">
                     <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-400 group-hover:bg-amber-500 group-hover:text-cyberdark transition-all">
-                        <i class="fa-solid fa-hand-holding-dollar text-lg"></i>
+                        <span class="text-lg">💰</span>
                     </div>
                     <div>
                         <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" class="w-full h-28 rounded-xl mb-4" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Холдем покер"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a1c02"/><stop offset="1" stop-color="#0a0a12"/></linearGradient></defs><rect width="300" height="120" fill="url(#g4)"/><g transform="rotate(0 48 100)"><rect x="18" y="30" width="46" height="64" rx="8" fill="#fff"/><text x="26" y="50" font-size="14" font-family="Orbitron,sans-serif" font-weight="900" fill="#e11d48">10</text><text x="41" y="86" text-anchor="middle" font-size="24" fill="#e11d48">♦</text></g><g transform="rotate(0 102 100)"><rect x="72" y="30" width="46" height="64" rx="8" fill="#fff"/><text x="80" y="50" font-size="14" font-family="Orbitron,sans-serif" font-weight="900" fill="#111">J</text><text x="95" y="86" text-anchor="middle" font-size="24" fill="#111">♠</text></g><g transform="rotate(0 156 100)"><rect x="126" y="30" width="46" height="64" rx="8" fill="#fff"/><text x="134" y="50" font-size="14" font-family="Orbitron,sans-serif" font-weight="900" fill="#e11d48">Q</text><text x="149" y="86" text-anchor="middle" font-size="24" fill="#e11d48">♥</text></g><g transform="rotate(0 210 100)"><rect x="180" y="30" width="46" height="64" rx="8" fill="#fff"/><text x="188" y="50" font-size="14" font-family="Orbitron,sans-serif" font-weight="900" fill="#111">K</text><text x="203" y="86" text-anchor="middle" font-size="24" fill="#111">♣</text></g><g transform="rotate(0 264 100)"><rect x="234" y="30" width="46" height="64" rx="8" fill="#fff"/><text x="242" y="50" font-size="14" font-family="Orbitron,sans-serif" font-weight="900" fill="#111">A</text><text x="257" y="86" text-anchor="middle" font-size="24" fill="#111">♠</text></g><circle cx="60" cy="108" r="8" fill="#f59e0b"/><circle cx="80" cy="108" r="8" fill="#ff007f"/><circle cx="100" cy="108" r="8" fill="#00ffcc"/></svg>
@@ -215,6 +294,16 @@
                     <button class="w-full bg-amber-500/10 hover:bg-amber-500 text-amber-400 hover:text-cyberdark font-orbitron font-bold py-2.5 rounded-xl border border-amber-500/40 transition-all text-sm tracking-wider">
                         ИГРАТЬ СЕЙЧАС
                     </button>
+                </div>
+
+                <!-- Plinko Card -->
+                <div onclick="switchGame('plinko')" class="group relative bg-cybercard rounded-2xl p-6 border border-fuchsia-400/30 hover:border-fuchsia-400 transition-all duration-300 hover:shadow-[0_0_25px_rgba(232,121,249,0.4)] cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" class="w-full h-28 rounded-xl mb-4" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plinko"><rect width="300" height="120" fill="#2a0a2e"/><g fill="#e9d5ff"><circle cx="150" cy="22" r="3"/><circle cx="132" cy="44" r="3"/><circle cx="168" cy="44" r="3"/><circle cx="114" cy="66" r="3"/><circle cx="150" cy="66" r="3"/><circle cx="186" cy="66" r="3"/><circle cx="96" cy="88" r="3"/><circle cx="132" cy="88" r="3"/><circle cx="168" cy="88" r="3"/><circle cx="204" cy="88" r="3"/></g><circle cx="141" cy="55" r="7" fill="#ec4899"/><rect x="60" y="104" width="180" height="10" rx="3" fill="#f59e0b" opacity=".6"/></svg>
+                        <h3 class="font-orbitron text-xl font-bold text-white mb-2">PLINKO</h3>
+                        <p class="text-slate-400 text-sm mb-4">Бросайте шар между колышками: чем дальше от центра он упадёт, тем выше множитель — до x170!</p>
+                    </div>
+                    <button class="w-full bg-fuchsia-500/10 hover:bg-fuchsia-500 text-fuchsia-300 hover:text-white font-orbitron font-bold py-2.5 rounded-xl border border-fuchsia-500/40 transition-all text-sm tracking-wider">ИГРАТЬ СЕЙЧАС</button>
                 </div>
 
                 <!-- Roulette Card -->
@@ -228,14 +317,57 @@
                         ИГРАТЬ СЕЙЧАС
                     </button>
                 </div>
+                <div class="vault-teaser-card"><div class="vault-teaser-art">🏎️</div><div class="vault-teaser-copy"><span>СКОРО · ДЕМО</span><h3>NIGHT RUNNER</h3><p>Аркадная гонка в неоновом городе</p></div><span class="vault-teaser-pill">ПРЕДПРОСМОТР</span></div>
             </div>
+            <div class="vault-disclaimer"><span>〰〰</span> 🎮 &nbsp; ТОЛЬКО ДЛЯ РАЗВЛЕЧЕНИЯ · БЕЗ РЕАЛЬНЫХ ДЕНЕГ · БЕЗ ДЕНЕЖНЫХ ПРИЗОВ <span>〰〰</span></div>
         </div>
+
+        <!-- INDEPENDENT NAVIGATION PANELS -->
+        <section id="vault-games-panel" class="vault-page-panel hidden space-y-6">
+            <div class="vault-section-heading"><span></span><h2>ВСЕ ИГРЫ</h2><small>ВЫБЕРИ СВОЮ АРКАДУ</small></div>
+            <div class="vault-panel-grid">
+                <button class="vault-game-panel" onclick="switchGame('slots')"><span class="vault-panel-icon">🎰</span><b>NEON REELS</b><small>Демо игровой автомат</small><em>ОТКРЫТЬ ИГРУ →</em></button>
+                <button class="vault-game-panel" onclick="switchGame('roulette')"><span class="vault-panel-icon">🎡</span><b>CYBER ROULETTE</b><small>Демо неоновой рулетки</small><em>ОТКРЫТЬ ИГРУ →</em></button>
+                <button class="vault-game-panel" onclick="switchGame('mines')"><span class="vault-panel-icon">💎</span><b>PIXEL MINES</b><small>Демо головоломки</small><em>ОТКРЫТЬ ИГРУ →</em></button>
+                <button class="vault-game-panel" onclick="switchGame('moreless')"><span class="vault-panel-icon">🃏</span><b>HIGH / LOW</b><small>Карточная игра на угадывание</small><em>ОТКРЫТЬ ИГРУ →</em></button>
+                <button class="vault-game-panel" onclick="switchGame('blackjack')"><span class="vault-panel-icon">♠️</span><b>BLACKJACK 21</b><small>Играй против дилера</small><em>ОТКРЫТЬ ИГРУ →</em></button>
+                <button class="vault-game-panel" onclick="switchGame('holdem')"><span class="vault-panel-icon">♦️</span><b>NEON HOLDEM</b><small>Демо карточного стола</small><em>ОТКРЫТЬ ИГРУ →</em></button>
+                <button class="vault-game-panel" onclick="switchGame('plinko')"><span class="vault-panel-icon">🔮</span><b>PLINKO</b><small>Аркадная игра с физикой</small><em>ОТКРЫТЬ ИГРУ →</em></button>
+                <article class="vault-game-panel vault-coming"><span class="vault-panel-icon">🏎️</span><b>NIGHT RUNNER</b><small>Скоро появится</small><em>ПРЕДПРОСМОТР ONLY</em></article>
+            </div>
+        </section>
+
+        <section id="vault-tournaments-panel" class="vault-page-panel hidden space-y-6">
+            <div class="vault-section-heading"><span></span><h2>ТУРНИРЫ</h2><small>ДЕМО-СОРЕВНОВАНИЯ</small></div>
+            <div class="vault-tourney-hero">
+                <div><div class="vault-tourney-kicker">🏆 СЕЗОН 01 · NEON VAULT</div><h3>NEON CUP: СПРИНТ РЕАКЦИИ</h3><p>Проверь скорость реакции: за 15 секунд нажми на неоновую цель как можно больше раз. Каждый участник начинает на равных.</p><div class="vault-status">● ОТКРЫТ · БЕЗ ВЗНОСОВ · БЕЗ ДЕНЕЖНЫХ ПРИЗОВ</div></div>
+                <div class="vault-tourney-emblem">🏆</div>
+            </div>
+            <div class="vault-panel-grid vault-two-col">
+                <article class="vault-info-panel vault-tourney-card"><span class="vault-panel-icon">⚡</span><h3>СПРИНТ РЕАКЦИИ</h3><p>15 секунд · нажимай на цель · результат сохраняется в таблице лидеров.</p><button id="tourney-join" class="vault-tourney-btn" onclick="joinNeonCup()">УЧАСТВОВАТЬ</button><span id="tourney-join-status" class="vault-status">ВХОД СВОБОДНЫЙ</span></article>
+                <article class="vault-info-panel vault-tourney-card"><span class="vault-panel-icon">📊</span><h3>ТВОЙ РЕЗУЛЬТАТ</h3><div class="vault-tourney-stat"><strong id="tourney-best">0</strong><span>ЛУЧШИЙ РЕЗУЛЬТАТ</span></div><p id="tourney-player-status">Войди в аккаунт и зарегистрируйся, чтобы участвовать.</p></article>
+            </div>
+            <div class="vault-info-panel vault-tourney-game">
+                <div class="vault-tourney-game-head"><div><h3>АРЕНА NEON CUP</h3><p>Нажми «Начать раунд», затем быстро нажимай на появляющуюся цель.</p></div><div class="vault-tourney-timer"><span id="tourney-time">15</span><small>СЕК</small></div></div>
+                <div class="vault-tourney-scoreline"><span>ПОПАДАНИЯ: <b id="tourney-score">0</b></span><span>РЕКОРД: <b id="tourney-round-best">0</b></span></div>
+                <div id="tourney-arena" class="vault-tourney-arena"><div id="tourney-idle" class="vault-tourney-idle">ГОТОВ К СТАРТУ?</div><button id="tourney-target" class="vault-tourney-target hidden" onclick="hitNeonTarget()" aria-label="Нажать на цель">✦</button></div>
+                <div class="flex flex-wrap items-center justify-center gap-3"><button id="tourney-start" class="vault-tourney-btn" onclick="startNeonRound()">НАЧАТЬ РАУНД</button><button class="vault-tourney-btn vault-tourney-btn-alt" onclick="renderNeonCup()">ОБНОВИТЬ РЕЗУЛЬТАТЫ</button></div>
+                <p id="tourney-message" class="vault-tourney-message">Зарегистрируйся в турнире, чтобы открыть арену.</p>
+            </div>
+            <div class="vault-info-panel vault-leaderboard-wrap"><div class="vault-section-heading"><span></span><h3>ТАБЛИЦА ЛИДЕРОВ</h3><small>ТОП-10</small></div><div id="tourney-leaderboard" class="vault-leaderboard"></div><p class="vault-local-note">Результаты хранятся в браузере на этом устройстве и не синхронизируются между разными устройствами.</p></div>
+            <div class="vault-disclaimer"><span>〰〰</span> ТОЛЬКО ДЕМО · ВИРТУАЛЬНЫЕ ОЧКИ · БЕЗ ДЕНЕЖНЫХ ПРИЗОВ <span>〰〰</span></div>
+        </section>
+
+        <section id="vault-about-panel" class="vault-page-panel hidden space-y-6">
+            <div class="vault-section-heading"><span></span><h2>О NEON VAULT</h2><small>ПОГРУЗИСЬ В НЕОНОВУЮ НОЧЬ</small></div>
+            <div class="vault-info-panel"><div class="vault-panel-icon">♠</div><h3>ДОБРО ПОЖАЛОВАТЬ В АРКАДУ</h3><p>NEON VAULT — демо-аркада в стиле киберпанк с мини-играми, неоновым оформлением и виртуальным балансом очков.</p><div class="vault-about-features"><span>✦ ТОЛЬКО ВИРТУАЛЬНЫЕ КРЕДИТЫ</span><span>✦ БЕЗ ИГРЫ НА РЕАЛЬНЫЕ ДЕНЬГИ</span><span>✦ БЕЗ ДЕНЕЖНЫХ ПРИЗОВ</span></div></div>
+        </section>
 
         <!-- SLOTS GAME -->
         <div id="game-slots" class="hidden space-y-6">
             <div class="flex items-center justify-between bg-cybercard p-4 rounded-xl border border-cyberneon/30">
                 <button onclick="returnToLobby()" class="flex items-center gap-2 text-cyberneon hover:text-white font-orbitron font-semibold text-sm transition-colors">
-                    <i class="fa-solid fa-arrow-left"></i> НАЗАД В ЛОББИ
+                    <span class="">←</span> НАЗАД В ЛОББИ
                 </button>
                 <h2 class="font-orbitron text-xl font-bold text-white"><span class="text-cyberneon">СЛОТЫ</span> НЕОНА</h2>
                 <div class="text-sm font-semibold text-slate-400">Ставка: <span id="slot-bet-val" class="text-white font-orbitron">$10</span></div>
@@ -270,7 +402,7 @@
         <div id="game-mines" class="hidden space-y-6">
             <div class="flex items-center justify-between bg-cybercard p-4 rounded-xl border border-cyberpink/30">
                 <button onclick="returnToLobby()" class="flex items-center gap-2 text-cyberpink hover:text-white font-orbitron font-semibold text-sm transition-colors">
-                    <i class="fa-solid fa-arrow-left"></i> НАЗАД В ЛОББИ
+                    <span class="">←</span> НАЗАД В ЛОББИ
                 </button>
                 <h2 class="font-orbitron text-xl font-bold text-white">САПЁР (<span class="text-cyberpink">MINES</span>)</h2>
                 <div class="text-sm font-semibold text-slate-400">Множитель: <span id="mines-multiplier" class="text-cyberpink font-orbitron font-bold">1.00x</span></div>
@@ -282,7 +414,7 @@
                     <div class="space-y-4">
                         <div>
                             <label class="block text-xs uppercase text-slate-400 font-semibold mb-2">Ставка ($)</label>
-                            <input type="number" id="mines-bet" value="20" min="5" step="5" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white font-orbitron focus:border-cyberpink outline-none">
+                            <input type="text" inputmode="numeric" oninput="cleanBetInput(this)" id="mines-bet" value="20" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-white font-orbitron focus:border-cyberpink outline-none">
                         </div>
                         <div>
                             <label class="block text-xs uppercase text-slate-400 font-semibold mb-2">Количество мин (1-24)</label>
@@ -313,7 +445,7 @@
         <div id="game-moreless" class="hidden space-y-6">
             <div class="flex items-center justify-between bg-cybercard p-4 rounded-xl border border-emerald-500/30">
                 <button onclick="returnToLobby()" class="flex items-center gap-2 text-emerald-400 hover:text-white font-orbitron font-semibold text-sm transition-colors">
-                    <i class="fa-solid fa-arrow-left"></i> НАЗАД В ЛОББИ
+                    <span class="">←</span> НАЗАД В ЛОББИ
                 </button>
                 <h2 class="font-orbitron text-xl font-bold text-white">БОЛЬШЕ / <span class="text-emerald-400">МЕНЬШЕ (КАРТЫ)</span></h2>
                 <div class="text-sm font-semibold text-slate-400">Серия побед: <span id="ml-streak" class="text-emerald-400 font-orbitron font-bold">0</span></div>
@@ -335,13 +467,13 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center bg-slate-900/60 p-6 rounded-2xl border border-slate-800">
                     <div>
                         <label class="block text-xs uppercase text-slate-400 font-semibold mb-2">Ставка ($)</label>
-                        <input type="number" id="ml-bet-input" value="25" min="5" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white font-orbitron focus:border-emerald-500 outline-none text-center">
+                        <input type="text" inputmode="numeric" oninput="cleanBetInput(this)" id="ml-bet-input" value="25" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white font-orbitron focus:border-emerald-500 outline-none text-center">
                     </div>
                     <button onclick="playCardHighLow('lower')" class="py-4 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-orbitron font-bold rounded-xl shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-arrow-down"></i> МЕНЬШЕ (Младше)
+                        <span class="">▼</span> МЕНЬШЕ (Младше)
                     </button>
                     <button onclick="playCardHighLow('higher')" class="py-4 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-orbitron font-bold rounded-xl shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-arrow-up"></i> БОЛЬШЕ (Старше)
+                        <span class="">▲</span> БОЛЬШЕ (Старше)
                     </button>
                 </div>
             </div>
@@ -351,7 +483,7 @@
         <div id="game-blackjack" class="hidden space-y-6">
             <div class="flex items-center justify-between bg-cybercard p-4 rounded-xl border border-purple-500/30">
                 <button onclick="returnToLobby()" class="flex items-center gap-2 text-purple-400 hover:text-white font-orbitron font-semibold text-sm transition-colors">
-                    <i class="fa-solid fa-arrow-left"></i> НАЗАД В ЛОББИ
+                    <span class="">←</span> НАЗАД В ЛОББИ
                 </button>
                 <h2 class="font-orbitron text-xl font-bold text-white">БЛЭКДЖЕК <span class="text-purple-400">21</span></h2>
                 <div class="text-sm font-semibold text-slate-400">Ставка: <span id="bj-bet-display" class="text-white font-orbitron">$50</span></div>
@@ -381,7 +513,7 @@
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-900/80 p-4 rounded-xl border border-slate-800">
                     <div id="bj-bet-controls" class="flex items-center gap-3">
                         <span class="text-sm text-slate-400 font-semibold uppercase">Ставка:</span>
-                        <input type="number" id="bj-bet-input" value="50" min="10" class="w-24 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-orbitron focus:border-purple-500 outline-none text-center">
+                        <input type="text" inputmode="numeric" oninput="cleanBetInput(this)" id="bj-bet-input" value="50" class="w-24 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-orbitron focus:border-purple-500 outline-none text-center">
                         <button onclick="startBlackjack()" class="px-6 py-2.5 bg-purple-600 hover:bg-purple-500 text-white font-orbitron font-bold rounded-xl transition-all shadow-[0_0_15px_rgba(157,0,255,0.4)]">
                             РАЗДАТЬ
                         </button>
@@ -409,7 +541,7 @@
         <div id="game-holdem" class="hidden space-y-6">
             <div class="flex items-center justify-between bg-cybercard p-4 rounded-xl border border-amber-500/30">
                 <button onclick="returnToLobby()" class="flex items-center gap-2 text-amber-400 hover:text-white font-orbitron font-semibold text-sm transition-colors">
-                    <i class="fa-solid fa-arrow-left"></i> НАЗАД В ЛОББИ
+                    <span class="">←</span> НАЗАД В ЛОББИ
                 </button>
                 <h2 class="font-orbitron text-xl font-bold text-white">КАЗИНО <span class="text-amber-400">ХОЛДЕМ</span></h2>
                 <div class="text-sm font-semibold text-slate-400">Банк: <span id="holdem-pot" class="text-white font-orbitron">$0</span></div>
@@ -440,7 +572,7 @@
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-900/80 p-4 rounded-xl border border-slate-800">
                     <div id="holdem-bet-controls" class="flex items-center gap-3 w-full sm:w-auto">
                         <span class="text-sm text-slate-400 font-semibold uppercase">Ante:</span>
-                        <input type="number" id="holdem-bet-input" value="30" min="10" class="w-24 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-orbitron focus:border-amber-500 outline-none text-center">
+                        <input type="text" inputmode="numeric" oninput="cleanBetInput(this)" id="holdem-bet-input" value="30" class="w-24 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-orbitron focus:border-amber-500 outline-none text-center">
                         <button onclick="startHoldem()" class="flex-1 sm:flex-none px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-cyberdark font-orbitron font-bold rounded-xl transition-all shadow-[0_0_15px_rgba(245,158,11,0.4)]">
                             РАЗДАТЬ
                         </button>
@@ -454,6 +586,39 @@
                             КОЛЛ (PLAY 2x)
                         </button>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PLINKO GAME -->
+        <div id="game-plinko" class="hidden space-y-6">
+            <div class="flex items-center justify-between bg-cybercard p-4 rounded-xl border border-fuchsia-400/30">
+                <button onclick="returnToLobby()" class="text-fuchsia-300 hover:text-white font-orbitron font-semibold text-sm transition-colors">← НАЗАД В ЛОББИ</button>
+                <h2 class="font-orbitron text-xl font-bold text-white"><span class="text-fuchsia-400">NEON</span> PLINKO</h2>
+                <div class="w-10"></div>
+            </div>
+            <div class="grid lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-cybercard rounded-2xl p-3 border border-fuchsia-400/30 flex justify-center">
+                    <canvas id="plinko-canvas" width="960" height="880" style="width:100%;max-width:520px;aspect-ratio:480/440"></canvas>
+                </div>
+                <div class="bg-cybercard rounded-2xl p-6 border border-fuchsia-400/30 space-y-4">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1 font-orbitron">СТАВКА ($)</label>
+                        <input type="text" inputmode="numeric" oninput="cleanBetInput(this)" id="plinko-bet" value="20" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white font-orbitron focus:outline-none focus:border-fuchsia-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1 font-orbitron">РИСК</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button id="pl-risk-low" onclick="plSetRisk('low')" class="py-2 rounded-lg font-orbitron text-xs">НИЗКИЙ</button>
+                            <button id="pl-risk-med" onclick="plSetRisk('med')" class="py-2 rounded-lg font-orbitron text-xs">СРЕДНИЙ</button>
+                            <button id="pl-risk-high" onclick="plSetRisk('high')" class="py-2 rounded-lg font-orbitron text-xs">ВЫСОКИЙ</button>
+                        </div>
+                    </div>
+                    <button onclick="plDrop()" class="w-full bg-fuchsia-500 hover:bg-fuchsia-400 text-white font-orbitron font-bold py-3 rounded-xl transition-all tracking-wider">🔴 БРОСИТЬ ШАР</button>
+                    <button onclick="plAuto()" class="w-full bg-slate-800 hover:bg-slate-700 text-fuchsia-300 font-orbitron font-bold py-2.5 rounded-xl border border-fuchsia-500/40 text-sm">АВТО x10</button>
+                    <div id="plinko-msg" class="min-h-[2.5rem] text-center font-orbitron text-sm text-slate-300">Бросайте шар!</div>
+                    <div id="plinko-history" class="flex flex-wrap gap-1.5"></div>
+                    <p class="text-xs text-slate-500">Возврат ≈97%. Чем выше риск, тем больше множители на краях и меньше в центре.</p>
                 </div>
             </div>
         </div>
@@ -489,14 +654,14 @@
     </main>
 
     <footer class="border-t border-cyberpink/20 bg-cyberdark/90 py-6 text-center text-xs text-slate-500">
-        <p>&copy; 2026 Etazh Games Casino. All rights reserved. Smatov Cyberpunk Edition.</p>
+        <p>&copy; 2026 NEON VAULT. Все права защищены. ДЕМО-АРКАДА · ТОЛЬКО ДЛЯ РАЗВЛЕЧЕНИЯ.</p>
     </footer>
 
     <script>
         let globalBalance = 5000;
 
         // --- ACCOUNTS (localStorage, virtual money) ---
-        const ACC_KEY = 'etazh_accounts_v1', SESSION_KEY = 'etazh_session_v1';
+        const ACC_KEY = 'shadow_accounts_v1', SESSION_KEY = 'shadow_session_v1';
         let currentUser = null;
         function loadAccounts() { try { return JSON.parse(localStorage.getItem(ACC_KEY)) || {}; } catch (e) { return {}; } }
         function saveAccounts(a) { try { localStorage.setItem(ACC_KEY, JSON.stringify(a)); } catch (e) {} }
@@ -508,14 +673,14 @@
             const name = document.getElementById('auth-name').value.trim().toLowerCase();
             const pass = document.getElementById('auth-pass').value;
             const err = document.getElementById('auth-error');
-            if (name.length < 2 || pass.length < 4) { err.innerText = 'Логин 2+, құпиясөз 4+ таңба болуы керек'; return; }
+            if (name.length < 2 || pass.length < 4) { err.innerText = 'Логин — от 2 символов, пароль — от 4 символов'; return; }
             const accs = loadAccounts();
             const h = await hashPass(name, pass);
             if (mode === 'register') {
-                if (accs[name]) { err.innerText = 'Бұл логин бос емес'; return; }
+                if (accs[name]) { err.innerText = 'Этот логин уже занят'; return; }
                 accs[name] = { hash: h, balance: 5000 };
                 saveAccounts(accs);
-            } else if (!accs[name] || accs[name].hash !== h) { err.innerText = 'Логин немесе құпиясөз қате'; return; }
+            } else if (!accs[name] || accs[name].hash !== h) { err.innerText = 'Неверный логин или пароль'; return; }
             startSession(name);
         }
         function startSession(name) {
@@ -527,12 +692,25 @@
             document.getElementById('auth-modal').classList.add('hidden');
             document.getElementById('auth-error').innerText = '';
             updateBalanceDisplay();
+            if (document.getElementById('vault-tournaments-panel')) renderNeonCup();
         }
         function logout() {
             try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
             location.reload();
         }
-        function resetBalance() { globalBalance = 5000; updateBalanceDisplay(); }
+        const REFILL_MS = 24 * 60 * 60 * 1000;
+        function resetBalance() {
+            const accs = loadAccounts(), a = accs[currentUser];
+            if (!a) return;
+            const left = (a.lastRefill || 0) + REFILL_MS - Date.now();
+            if (left > 0) {
+                const min = Math.ceil(left / 60000);
+                showToast('Следующее пополнение через ' + Math.floor(min / 60) + ' ч ' + (min % 60) + ' мин');
+                return;
+            }
+            a.lastRefill = Date.now(); saveAccounts(accs);
+            globalBalance = 5000; updateBalanceDisplay();
+        }
 
         function updateBalanceDisplay() {
             document.getElementById('global-balance').innerText = '$' + globalBalance.toLocaleString();
@@ -554,20 +732,34 @@
             updateBalanceDisplay();
         }
 
+        function showVaultPanel(name) {
+            const ids = ['lobby-view','vault-games-panel','vault-tournaments-panel','vault-about-panel'];
+            ids.forEach(id => document.getElementById(id).classList.add('hidden'));
+            const target = name === 'home' ? 'lobby-view' : 'vault-' + name + '-panel';
+            document.getElementById(target).classList.remove('hidden');
+            document.querySelectorAll('[data-vault-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.vaultTab === name));
+            if (name === 'tournaments') renderNeonCup();
+            ['slots','mines','moreless','blackjack','holdem','roulette','plinko'].forEach(g => document.getElementById('game-' + g).classList.add('hidden'));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function switchGame(gameName) {
-            document.getElementById('lobby-view').classList.add('hidden');
+            ['lobby-view','vault-games-panel','vault-tournaments-panel','vault-about-panel'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            document.querySelectorAll('[data-vault-tab]').forEach(btn => btn.classList.remove('active'));
             document.getElementById('game-slots').classList.add('hidden');
             document.getElementById('game-mines').classList.add('hidden');
             document.getElementById('game-moreless').classList.add('hidden');
             document.getElementById('game-blackjack').classList.add('hidden');
             document.getElementById('game-holdem').classList.add('hidden');
             document.getElementById('game-roulette').classList.add('hidden');
+            document.getElementById('game-plinko').classList.add('hidden');
 
             document.getElementById('game-' + gameName).classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
             if (gameName === 'mines') initMinesGrid();
             if (gameName === 'moreless') initCardHighLow();
+            if (gameName === 'plinko') initPlinko();
         }
 
         function returnToLobby() {
@@ -577,8 +769,66 @@
             document.getElementById('game-blackjack').classList.add('hidden');
             document.getElementById('game-holdem').classList.add('hidden');
             document.getElementById('game-roulette').classList.add('hidden');
+            document.getElementById('game-plinko').classList.add('hidden');
             document.getElementById('lobby-view').classList.remove('hidden');
+            document.querySelectorAll('[data-vault-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.vaultTab === 'home'));
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+
+        // --- NEON CUP: local, skill-based demo tournament ---
+        const NEON_CUP_KEY = 'neon_vault_cup_scores_v1';
+        let neonCupJoined = false, neonCupActive = false, neonCupScore = 0, neonCupTime = 15, neonCupTimer = null;
+        function loadNeonCupScores(){ try{return JSON.parse(localStorage.getItem(NEON_CUP_KEY))||{};}catch(e){return {};} }
+        function saveNeonCupScores(data){ try{localStorage.setItem(NEON_CUP_KEY,JSON.stringify(data));}catch(e){} }
+        function joinNeonCup(){
+            if(!currentUser){showToast('Сначала войди или зарегистрируйся в аккаунте.');return;}
+            neonCupJoined=true;
+            const joined=JSON.parse(localStorage.getItem('neon_vault_cup_members_v1')||'[]');
+            if(!joined.includes(currentUser)){joined.push(currentUser);localStorage.setItem('neon_vault_cup_members_v1',JSON.stringify(joined));}
+            renderNeonCup(); showToast('Ты зарегистрирован в NEON CUP!');
+        }
+        function renderNeonCup(){
+            const scores=loadNeonCupScores();
+            const mine=currentUser?scores[currentUser]:null;
+            document.getElementById('tourney-best').textContent=mine?mine.score:0;
+            document.getElementById('tourney-round-best').textContent=mine?mine.score:0;
+            const members=JSON.parse(localStorage.getItem('neon_vault_cup_members_v1')||'[]');
+            neonCupJoined=!!(currentUser&&members.includes(currentUser));
+            document.getElementById('tourney-join').textContent=neonCupJoined?'ВЫ ЗАРЕГИСТРИРОВАНЫ':'УЧАСТВОВАТЬ';
+            document.getElementById('tourney-join').disabled=neonCupJoined;
+            document.getElementById('tourney-join-status').textContent=neonCupJoined?'УЧАСТНИК NEON CUP':'ВХОД СВОБОДНЫЙ';
+            document.getElementById('tourney-player-status').textContent=!currentUser?'Войди в аккаунт, чтобы зарегистрироваться.':(neonCupJoined?'Ты участвуешь! Можно начинать раунд.':'Нажми «Участвовать», чтобы зарегистрироваться.');
+            const rows=Object.entries(scores).sort((a,b)=>b[1].score-a[1].score||a[0].localeCompare(b[0])).slice(0,10);
+            document.getElementById('tourney-leaderboard').innerHTML=rows.length?rows.map((r,i)=>`<div class="vault-leader-row ${currentUser===r[0]?'me':''}"><span class="vault-leader-rank">#${i+1}</span><span class="vault-leader-name">${escapeTournamentText(r[0])}${currentUser===r[0]?' · ВЫ':''}</span><b class="vault-leader-score">${r[1].score} очк.</b></div>`).join(''):'<div class="vault-leader-row"><span class="vault-leader-rank">—</span><span class="vault-leader-name">Пока нет результатов. Стань первым!</span><b class="vault-leader-score">0</b></div>';
+            document.getElementById('tourney-start').disabled=!neonCupJoined||neonCupActive;
+        }
+        function escapeTournamentText(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+        function startNeonRound(){
+            if(!currentUser){showToast('Войди в аккаунт, чтобы участвовать.');return;}
+            if(!neonCupJoined){showToast('Сначала зарегистрируйся в турнире.');return;}
+            if(neonCupActive)return;
+            neonCupActive=true;neonCupScore=0;neonCupTime=15;
+            document.getElementById('tourney-score').textContent='0';document.getElementById('tourney-time').textContent='15';
+            document.getElementById('tourney-idle').classList.add('hidden');
+            document.getElementById('tourney-start').disabled=true;
+            document.getElementById('tourney-message').textContent='Раунд начался! Лови неоновую цель.';
+            moveNeonTarget();
+            neonCupTimer=setInterval(()=>{neonCupTime--;document.getElementById('tourney-time').textContent=neonCupTime;if(neonCupTime<=0)finishNeonRound();},1000);
+        }
+        function moveNeonTarget(){
+            const arena=document.getElementById('tourney-arena'),target=document.getElementById('tourney-target');
+            const maxX=Math.max(0,arena.clientWidth-72),maxY=Math.max(0,arena.clientHeight-72);
+            target.style.left=(8+Math.random()*Math.max(0,maxX-16))+'px';target.style.top=(8+Math.random()*Math.max(0,maxY-16))+'px';target.classList.remove('hidden');
+        }
+        function hitNeonTarget(){if(!neonCupActive)return;neonCupScore++;document.getElementById('tourney-score').textContent=neonCupScore;moveNeonTarget();}
+        function finishNeonRound(){
+            clearInterval(neonCupTimer);neonCupActive=false;document.getElementById('tourney-target').classList.add('hidden');
+            const scores=loadNeonCupScores(),previous=scores[currentUser]?.score||0;
+            if(neonCupScore>previous){scores[currentUser]={score:neonCupScore,updated:Date.now()};saveNeonCupScores(scores);document.getElementById('tourney-message').textContent='Раунд завершён! Новый рекорд: '+neonCupScore+' очков.';}
+            else{document.getElementById('tourney-message').textContent='Раунд завершён! Результат: '+neonCupScore+' очков. Лучший результат: '+previous+'.';}
+            document.getElementById('tourney-idle').classList.remove('hidden');document.getElementById('tourney-idle').textContent='РАУНД ЗАВЕРШЁН';
+            renderNeonCup();
         }
 
         // --- SLOTS LOGIC ---
@@ -628,9 +878,8 @@
                 globalBalance += win;
                 msg.innerHTML = `<span class="text-amber-400">ДЖЕКПОТ! Вы выиграли $${win}!</span>`;
             } else if (s1 === s2 || s2 === s3 || s1 === s3) {
-                let win = slotBet * 3;
-                globalBalance += win;
-                msg.innerHTML = `<span class="text-cyberneon">Совпадение! Вы выиграли $${win}!</span>`;
+                globalBalance += slotBet;
+                msg.innerHTML = `<span class="text-cyberneon">Два одинаковых — ставка $${slotBet} возвращена.</span>`;
             } else {
                 msg.innerHTML = `<span class="text-slate-400">Увы, попробуйте еще раз!</span>`;
             }
@@ -666,13 +915,13 @@
 
         function startMinesGame() {
             cleanMineCount(true);
-            let inputVal = parseInt(document.getElementById('mines-bet').value);
-            currentMinesBet = isNaN(inputVal) || inputVal <= 0 ? 20 : inputVal;
+            const mb = readBet('mines-bet', 5); if (mb === null) return;
+            currentMinesBet = mb;
             let mineCount = parseInt(document.getElementById('mines-count').value);
             mineCount = Math.max(1, Math.min(24, isNaN(mineCount) ? 3 : mineCount));
 
             if (globalBalance < currentMinesBet) {
-                alert('Недостаточно средств на балансе!');
+                showToast('Недостаточно средств на балансе!');
                 return;
             }
 
@@ -705,18 +954,25 @@
 
             if (minesList.includes(index)) {
                 cell.classList.add('bg-red-600/40', 'border-red-500', 'mine-hit');
-                cell.innerHTML = '<i class="fa-solid fa-bomb text-red-500"></i>';
+                cell.innerHTML = '<span class="text-red-500">💣</span>';
                 endMinesGame(false);
             } else {
                 cell.classList.add('revealed', 'bg-cyberpink/20', 'border-cyberpink');
-                cell.innerHTML = '<i class="fa-solid fa-gem text-cyberpink"></i>';
+                cell.innerHTML = '<span class="text-cyberpink">💎</span>';
                 revealedCount++;
-                currentMultiplier = parseFloat((currentMultiplier * 1.22).toFixed(2));
-                document.getElementById('mines-multiplier').innerText = currentMultiplier + 'x';
+                currentMultiplier = minesMultiplier(revealedCount, minesList.length);
+                document.getElementById('mines-multiplier').innerText = currentMultiplier.toFixed(2) + 'x';
                 let totalWin = Math.floor(currentMinesBet * currentMultiplier);
                 document.getElementById('cashout-amount').innerText = '$' + totalWin;
                 document.getElementById('mines-cashout-btn').disabled = false;
+                if (revealedCount === 25 - minesList.length) cashoutMines();
             }
+        }
+
+        function minesMultiplier(k, m) {
+            let p = 1;
+            for (let i = 0; i < k; i++) p *= (25 - m - i) / (25 - i);
+            return Math.floor(0.97 / p * 100) / 100;
         }
 
         function cashoutMines() {
@@ -736,7 +992,7 @@
             for(let i = 0; i < 25; i++) {
                 const cell = grid.children[i];
                 if(minesList.includes(i)) {
-                    cell.innerHTML = '<i class="fa-solid fa-bomb text-red-500"></i>';
+                    cell.innerHTML = '<span class="text-red-500">💣</span>';
                     cell.classList.add('bg-red-900/40', 'border-red-500');
                 }
             }
@@ -746,9 +1002,9 @@
             document.getElementById('mines-cashout-btn').disabled = true;
 
             if (won) {
-                alert('Поздравляем! Вы забрали выигрыш: $' + winAmount);
+                showToast('Поздравляем! Вы забрали выигрыш: $' + winAmount);
             } else {
-                alert('Вы подорвались на мине! Ставка сгорела.');
+                showToast('Вы подорвались на мине! Ставка сгорела.');
             }
         }
 
@@ -757,59 +1013,6 @@
         const cardSuits = ['♠', '♣', '♥', '♦'];
         let currentCard = { valIndex: 5, suit: '♠' };
         let cardStreak = 0;
-
-        function getRandomCard() {
-            return {
-                valIndex: Math.floor(Math.random() * cardValues.length),
-                suit: cardSuits[Math.floor(Math.random() * cardSuits.length)]
-            };
-        }
-
-        function initCardHighLow() {
-            currentCard = getRandomCard();
-            cardStreak = 0;
-            document.getElementById('ml-streak').innerText = cardStreak;
-            renderCurrentCard();
-            document.getElementById('ml-status-text').innerHTML = 'Сделайте ставку и угадайте следующую карту';
-        }
-
-        function renderCurrentCard() {
-            const valStr = cardValues[currentCard.valIndex];
-            const suitStr = currentCard.suit;
-            const isRed = ['♥', '♦'].includes(suitStr);
-            
-            document.getElementById('ml-card-val').innerText = valStr;
-            const suitEl = document.getElementById('ml-card-suit');
-            suitEl.innerText = suitStr;
-            suitEl.className = `text-4xl mt-2 ${isRed ? 'text-red-500' : 'text-emerald-400'}`;
-        }
-
-        function playCardHighLow(choice) {
-            let bet = parseInt(document.getElementById('ml-bet-input').value) || 25;
-            if (globalBalance < bet) {
-                alert('Недостаточно средств!');
-                return;
-            }
-
-            globalBalance -= bet;
-            updateBalanceDisplay();
-
-            let nextCard = getRandomCard();
-            currentCard = nextCard;
-            renderCurrentCard();
-
-            let oldVal = cardValues.indexOf(cardValues[currentCard.valIndex]); 
-            // Simplified comparison logic
-            let nextValIndex = nextCard.valIndex;
-            // Let's compare relative index values
-            let win = false;
-            // To ensure fair comparison against previous card state stored securely:
-            // Let's track previous before updating
-            let prevIndex = cardValues.indexOf(document.getElementById('ml-card-val').innerText);
-            
-            // Re-evaluating cleanly
-            let prevCardObj = currentCard; // wait, let's keep previous card state explicitly
-        }
 
         // Refined High/Low Card State
         let hlCurrentCard = { rank: 6, suit: '♠', name: '7' }; // rank 0 to 12
@@ -837,11 +1040,14 @@
         }
 
         function playCardHighLow(guess) {
-            let bet = parseInt(document.getElementById('ml-bet-input').value) || 25;
+            const bet = readBet('ml-bet-input', 5); if (bet === null) return;
             if (globalBalance < bet) {
-                alert('Недостаточно средств!');
+                showToast('Недостаточно средств!');
                 return;
             }
+            const cnt = guess === 'higher' ? 12 - hlCurrentCard.rank : hlCurrentCard.rank;
+            if (cnt === 0) { showToast(guess === 'higher' ? 'Выше туза карт нет!' : 'Ниже двойки карт нет!'); return; }
+            const mult = Math.max(1.02, Math.floor(11.6 / cnt * 100) / 100);
 
             globalBalance -= bet;
             updateBalanceDisplay();
@@ -868,9 +1074,9 @@
                 statusEl.innerHTML = `<span class="text-amber-400 font-bold">Ничья (Равная карта)! Ставка возвращена.</span>`;
             } else if (win) {
                 cardStreak++;
-                let payout = Math.floor(bet * 1.9);
+                let payout = Math.floor(bet * mult);
                 globalBalance += payout;
-                statusEl.innerHTML = `<span class="text-emerald-400 font-bold">ПОБЕДА! Вы выиграли $${payout}!</span>`;
+                statusEl.innerHTML = `<span class="text-emerald-400 font-bold">ПОБЕДА! x${mult.toFixed(2)} — выигрыш $${payout}!</span>`;
             } else {
                 cardStreak = 0;
                 statusEl.innerHTML = `<span class="text-red-400 font-bold">ПРОИГРЫШ! Карта оказалась ${guess === 'higher' ? 'младше или равна' : 'старше или равна'}.</span>`;
@@ -894,7 +1100,8 @@
                     deck.push({ suit: s, val: v });
                 }
             }
-            return deck.sort(() => Math.random() - 0.5);
+            for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+            return deck;
         }
 
         function getCardScore(hand) {
@@ -915,9 +1122,10 @@
         }
 
         function startBlackjack() {
-            bjBet = parseInt(document.getElementById('bj-bet-input').value) || 50;
+            const bb = readBet('bj-bet-input', 10); if (bb === null) return;
+            bjBet = bb;
             if (globalBalance < bjBet) {
-                alert('Недостаточно средств!');
+                showToast('Недостаточно средств!');
                 return;
             }
             globalBalance -= bjBet;
@@ -984,7 +1192,7 @@
 
         function bjDouble() {
             if (globalBalance < bjBet) {
-                alert('Недостаточно средств для удвоения!');
+                showToast('Недостаточно средств для удвоения!');
                 return;
             }
             globalBalance -= bjBet;
@@ -1027,84 +1235,141 @@
             document.getElementById('bj-action-controls').classList.add('hidden');
         }
 
-        // --- HOLDEM POKER LOGIC ---
-        let holdemPlayer = [];
-        let holdemDealer = [];
-        let holdemCommunity = [];
-        let holdemAnte = 30;
+        // --- BET INPUT HELPERS ---
+        function cleanBetInput(el) { el.value = el.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 9); }
+        function showToast(text) {
+            let t = document.getElementById('toast');
+            if (!t) {
+                t = document.createElement('div'); t.id = 'toast';
+                t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e293b;color:#fff;border:1px solid #ec4899;padding:10px 18px;border-radius:12px;z-index:9999;font-size:14px;max-width:90vw;text-align:center';
+                document.body.appendChild(t);
+            }
+            t.textContent = text; t.style.display = 'block';
+            clearTimeout(t._h); t._h = setTimeout(() => { t.style.display = 'none'; }, 2500);
+        }
+        function readBet(id, min) {
+            const v = parseInt(document.getElementById(id).value, 10);
+            if (isNaN(v) || v < min) { showToast('Введите ставку от $' + min); return null; }
+            return v;
+        }
+
+        // --- HOLDEM POKER LOGIC (Casino Hold'em: Ante / Call) ---
+        const HE_VAL = {'2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'10':10,'J':11,'Q':12,'K':13,'A':14};
+        const HE_NAMES = ['Старшая карта','Пара','Две пары','Тройка','Стрит','Флэш','Фулл-хаус','Каре','Стрит-флэш'];
+        let holdemPlayer = [], holdemDealer = [], holdemCommunity = [], holdemAnte = 30;
+
+        function evalFive(cs) {
+            const v = cs.map(c => HE_VAL[c.val]).sort((x, y) => y - x);
+            const flush = cs.every(c => c.suit === cs[0].suit);
+            let sh = 0;
+            if (new Set(v).size === 5) { if (v[0] - v[4] === 4) sh = v[0]; else if (v[0] === 14 && v[1] === 5) sh = 5; }
+            const cnt = {}; v.forEach(x => cnt[x] = (cnt[x] || 0) + 1);
+            const g = Object.keys(cnt).map(k => [cnt[k], +k]).sort((x, y) => y[0] - x[0] || y[1] - x[1]);
+            const tb = g.map(x => x[1]);
+            if (sh && flush) return [8, sh];
+            if (g[0][0] === 4) return [7, ...tb];
+            if (g[0][0] === 3 && g[1][0] === 2) return [6, ...tb];
+            if (flush) return [5, ...v];
+            if (sh) return [4, sh];
+            if (g[0][0] === 3) return [3, ...tb];
+            if (g[0][0] === 2 && g[1][0] === 2) return [2, ...tb];
+            if (g[0][0] === 2) return [1, ...tb];
+            return [0, ...v];
+        }
+        function cmpRank(a, b) {
+            for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (a[i] || 0) - (b[i] || 0); if (d) return d > 0 ? 1 : -1; }
+            return 0;
+        }
+        function bestHand(cards) {
+            if (cards.length === 5) return evalFive(cards);
+            let best = null;
+            const n = cards.length;
+            const consider = (skip) => {
+                const r = evalFive(cards.filter((_, k) => !skip.includes(k)));
+                if (!best || cmpRank(r, best) > 0) best = r;
+            };
+            for (let i = 0; i < n; i++) {
+                if (n === 6) consider([i]);
+                else for (let j = i + 1; j < n; j++) consider([i, j]);
+            }
+            return best;
+        }
+        function handName(r) { return (r[0] === 8 && r[1] === 14) ? 'Роял-флэш' : HE_NAMES[r[0]]; }
+        function dealerQualifies(r) { return r[0] >= 2 || (r[0] === 1 && r[1] >= 4); }
+        function anteBonus(r) {
+            if (r[0] === 8) return r[1] === 14 ? 100 : 20;
+            return {7: 10, 6: 3, 5: 2}[r[0]] || 1;
+        }
 
         function startHoldem() {
-            holdemAnte = parseInt(document.getElementById('holdem-bet-input').value) || 30;
-            if(globalBalance < holdemAnte * 3) {
-                alert('Необходимо минимум Ante + Play (3x от ставки)!');
-                return;
-            }
+            const ante = readBet('holdem-bet-input', 10); if (ante === null) return;
+            if (globalBalance < ante * 3) { showToast('Нужно минимум Ante + Call (3x от ставки)!'); return; }
+            holdemAnte = ante;
             globalBalance -= holdemAnte;
             updateBalanceDisplay();
 
-            let deck = createDeck();
+            const deck = createDeck();
             holdemPlayer = [deck.pop(), deck.pop()];
             holdemDealer = [deck.pop(), deck.pop()];
             holdemCommunity = [deck.pop(), deck.pop(), deck.pop(), deck.pop(), deck.pop()];
 
-            renderHoldemCards(false, false);
-            document.getElementById('holdem-pot').innerText = '$' + (holdemAnte * 2);
-            document.getElementById('holdem-message').innerText = 'Сделайте Колл (2x) или Пас';
+            renderHoldemCards(3, false);
+            document.getElementById('holdem-pot').innerText = '$' + holdemAnte;
+            document.getElementById('holdem-message').innerText = 'Флоп выложен. Колл (2x) или Пас?';
             document.getElementById('holdem-bet-controls').classList.add('hidden');
             document.getElementById('holdem-action-controls').classList.remove('hidden');
             document.getElementById('holdem-dealer-desc').innerText = 'Скрыты';
-            document.getElementById('holdem-player-desc').innerText = 'Ваша рука';
+            document.getElementById('holdem-player-desc').innerText = handName(bestHand(holdemPlayer.concat(holdemCommunity.slice(0, 3))));
         }
 
+        function cardHtml(c) {
+            return `<div class="w-12 h-16 bg-slate-900 border border-amber-500/40 rounded-lg flex flex-col items-center justify-center font-orbitron font-bold text-white text-xs"><span>${c.val}</span><span class="${['♥','♦'].includes(c.suit)?'text-red-500':'text-amber-400'}">${c.suit}</span></div>`;
+        }
+        const CARD_BACK = `<div class="w-12 h-16 bg-slate-900 border border-amber-500/40 rounded-lg flex items-center justify-center font-orbitron text-white text-xs">🎴</div>`;
+
+        // showCommunity: number of open community cards (true = all 5)
         function renderHoldemCards(showCommunity, showDealer) {
-            const pEl = document.getElementById('holdem-player-cards');
-            const dEl = document.getElementById('holdem-dealer-cards');
-            const cEl = document.getElementById('holdem-community-cards');
-
-            pEl.innerHTML = '';
-            holdemPlayer.forEach(c => {
-                pEl.innerHTML += `<div class="w-12 h-16 bg-slate-900 border border-amber-500/40 rounded-lg flex flex-col items-center justify-center font-orbitron font-bold text-white text-xs"><span>${c.val}</span><span class="${['♥','♦'].includes(c.suit)?'text-red-500':'text-amber-400'}">${c.suit}</span></div>`;
-            });
-
-            dEl.innerHTML = '';
-            holdemDealer.forEach((c, idx) => {
-                if(!showDealer && idx > 0) {
-                    dEl.innerHTML += `<div class="w-12 h-16 bg-slate-900 border border-amber-500/40 rounded-lg flex items-center justify-center font-orbitron text-white text-xs">🎴</div>`;
-                } else {
-                    dEl.innerHTML += `<div class="w-12 h-16 bg-slate-900 border border-amber-500/40 rounded-lg flex flex-col items-center justify-center font-orbitron font-bold text-white text-xs"><span>${c.val}</span><span class="${['♥','♦'].includes(c.suit)?'text-red-500':'text-amber-400'}">${c.suit}</span></div>`;
-                }
-            });
-
-            cEl.innerHTML = '';
-            holdemCommunity.forEach((c) => {
-                if(!showCommunity) {
-                    cEl.innerHTML += `<div class="w-12 h-16 bg-slate-900 border border-amber-500/40 rounded-lg flex items-center justify-center font-orbitron text-white text-xs">🎴</div>`;
-                } else {
-                    cEl.innerHTML += `<div class="w-12 h-16 bg-slate-900 border border-amber-500/40 rounded-lg flex flex-col items-center justify-center font-orbitron font-bold text-white text-xs"><span>${c.val}</span><span class="${['♥','♦'].includes(c.suit)?'text-red-500':'text-amber-400'}">${c.suit}</span></div>`;
-                }
-            });
+            const shown = showCommunity === true ? 5 : (showCommunity || 0);
+            document.getElementById('holdem-player-cards').innerHTML = holdemPlayer.map(cardHtml).join('');
+            document.getElementById('holdem-dealer-cards').innerHTML = holdemDealer.map(c => showDealer ? cardHtml(c) : CARD_BACK).join('');
+            document.getElementById('holdem-community-cards').innerHTML = holdemCommunity.map((c, i) => i < shown ? cardHtml(c) : CARD_BACK).join('');
         }
 
         function holdemFold() {
-            document.getElementById('holdem-message').innerText = 'Вы сбросили карты. Ставка Ante проиграна.';
+            document.getElementById('holdem-message').innerText = 'Вы сбросили карты. Ante проиграна.';
             resetHoldemControls();
         }
 
         function holdemCall() {
-            globalBalance -= holdemAnte * 2;
-            updateBalanceDisplay();
+            const play = holdemAnte * 2;
+            if (globalBalance < play) { showToast('Недостаточно средств для Колл!'); return; }
+            globalBalance -= play;
             renderHoldemCards(true, true);
 
-            let pRand = Math.random();
-            if(pRand > 0.45) {
-                let win = holdemAnte * 8;
-                globalBalance += win;
-                document.getElementById('holdem-message').innerHTML = `<span class="text-amber-400">Победа! Вы выиграли $${win}!</span>`;
-                document.getElementById('holdem-dealer-desc').innerText = 'Пара / Старшая карта';
+            const p = bestHand(holdemPlayer.concat(holdemCommunity));
+            const d = bestHand(holdemDealer.concat(holdemCommunity));
+            document.getElementById('holdem-player-desc').innerText = handName(p);
+            document.getElementById('holdem-dealer-desc').innerText = handName(d);
+            document.getElementById('holdem-pot').innerText = '$' + (holdemAnte * 3);
+
+            const cmp = cmpRank(p, d);
+            let payout = 0, text;
+            if (cmp > 0 && !dealerQualifies(d)) {
+                payout = holdemAnte * 2 + play; // Ante pays 1:1, Call pushes
+                text = 'Дилер не квалифицировался (нужна пара 4-к). Ante выиграна, Колл возвращён.';
+            } else if (cmp > 0) {
+                payout = holdemAnte * (1 + anteBonus(p)) + play * 2;
+                text = 'Победа! ' + handName(p) + ' сильнее.';
+            } else if (cmp === 0) {
+                payout = holdemAnte + play;
+                text = 'Ничья — ставки возвращены.';
             } else {
-                document.getElementById('holdem-message').innerText = 'Дилер собрал старшую комбинацию. Вы проиграли.';
-                document.getElementById('holdem-dealer-desc').innerText = 'Сильный Фулл-Хаус';
+                text = 'Дилер выиграл: ' + handName(d) + '.';
             }
+            globalBalance += payout;
+            const net = payout - holdemAnte - play;
+            const color = net > 0 ? 'text-amber-400' : (net === 0 ? 'text-slate-300' : 'text-red-400');
+            document.getElementById('holdem-message').innerHTML = `<span class="${color}">${text} ${net >= 0 ? '+' : '−'}$${Math.abs(net)}</span>`;
             updateBalanceDisplay();
             resetHoldemControls();
         }
@@ -1114,6 +1379,87 @@
             document.getElementById('holdem-action-controls').classList.add('hidden');
         }
 
+
+        // --- PLINKO LOGIC ---
+        const PL_ROWS = 12, PL_SEG = 115;
+        const PL_TABLE = { low: [0.4,1,1.1,1.4,1.6,3,10], med: [0.2,0.6,1.1,2,4,11,33], high: [0.1,0.2,0.7,2,8.1,24,170] };
+        const PL = { W: 480, H: 440, s: 34, top: 36, slotY: 392, slotH: 30 };
+        PL.rowH = (PL.slotY - 20 - PL.top) / (PL_ROWS - 1);
+        let plRisk = 'med', plBalls = [], plFlash = {}, plRaf = 0, plHist = [], plAutoOn = false;
+        const plMult = (risk, k) => PL_TABLE[risk][Math.abs(k - 6)];
+        const plColor = m => m >= 10 ? '#f43f5e' : m >= 2 ? '#f59e0b' : m >= 1 ? '#22d3ee' : '#64748b';
+
+        function initPlinko() { plSetRisk(plRisk, true); plDraw(performance.now()); }
+        function plSetRisk(r, force) {
+            if (!force && plBalls.length) { showToast('Дождитесь, пока шары упадут'); return; }
+            plRisk = r;
+            ['low', 'med', 'high'].forEach(x => {
+                document.getElementById('pl-risk-' + x).className = 'py-2 rounded-lg font-orbitron text-xs ' + (x === r ? 'bg-fuchsia-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700');
+            });
+            plDraw(performance.now());
+        }
+        function plXY(b, now) {
+            const e = (now - b.t0) / PL_SEG - 0.8;
+            const o = r => (b.cum[r] - r / 2) * PL.s;
+            const y = r => r < PL_ROWS ? PL.top + r * PL.rowH - 9 : PL.slotY + PL.slotH / 2;
+            if (e < 0) { const f = (e + 0.8) / 0.8; return [PL.W / 2, -10 + (y(0) + 10) * f * f]; }
+            const seg = Math.min(Math.floor(e), PL_ROWS);
+            if (seg >= PL_ROWS) return [PL.W / 2 + o(PL_ROWS), y(PL_ROWS)];
+            const f = e - seg;
+            return [PL.W / 2 + o(seg) + (o(seg + 1) - o(seg)) * f, y(seg) + (y(seg + 1) - y(seg)) * f * f - Math.sin(Math.PI * f) * 5];
+        }
+        function plDraw(now) {
+            const g = document.getElementById('plinko-canvas').getContext('2d');
+            g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, PL.W, PL.H);
+            g.fillStyle = '#e9d5ff';
+            for (let r = 0; r < PL_ROWS; r++) for (let j = 0; j < r + 3; j++) {
+                g.beginPath(); g.arc(PL.W / 2 + (j - (r + 2) / 2) * PL.s, PL.top + r * PL.rowH, 2.6, 0, 6.3); g.fill();
+            }
+            g.textAlign = 'center'; g.font = 'bold 9px sans-serif';
+            for (let k = 0; k <= 12; k++) {
+                const m = plMult(plRisk, k), x = PL.W / 2 + (k - 6) * PL.s, lit = plFlash[k] && now - plFlash[k] < 350;
+                g.globalAlpha = lit ? 1 : 0.3; g.fillStyle = plColor(m);
+                g.fillRect(x - PL.s / 2 + 1, PL.slotY, PL.s - 2, PL.slotH);
+                g.globalAlpha = 1; g.fillStyle = '#fff'; g.fillText(m + 'x', x, PL.slotY + 18);
+            }
+            plBalls.forEach(b => {
+                const [x, y] = plXY(b, now);
+                g.shadowColor = '#ec4899'; g.shadowBlur = 12; g.fillStyle = '#ec4899';
+                g.beginPath(); g.arc(x, y, 6, 0, 6.3); g.fill(); g.shadowBlur = 0;
+            });
+        }
+        function plLoop(now) {
+            now = performance.now(); plDraw(now);
+            const flashing = Object.values(plFlash).some(t => now - t < 400);
+            plRaf = (plBalls.length || flashing) ? requestAnimationFrame(plLoop) : 0;
+        }
+        function plDrop() {
+            if (plBalls.length >= 12) { showToast('Слишком много шаров сразу!'); return false; }
+            const bet = readBet('plinko-bet', 5); if (bet === null) return false;
+            if (globalBalance < bet) { showToast('Недостаточно средств!'); return false; }
+            globalBalance -= bet; updateBalanceDisplay();
+            const cum = [0];
+            for (let i = 0; i < PL_ROWS; i++) cum.push(cum[i] + (Math.random() < 0.5 ? 1 : 0));
+            const b = { cum, bet, risk: plRisk, t0: performance.now() };
+            plBalls.push(b);
+            setTimeout(() => plLand(b), (PL_ROWS + 0.8) * PL_SEG + 20);
+            if (!plRaf) plRaf = requestAnimationFrame(plLoop);
+            return true;
+        }
+        function plLand(b) {
+            plBalls = plBalls.filter(x => x !== b);
+            const k = b.cum[PL_ROWS], m = plMult(b.risk, k), win = Math.floor(b.bet * m), net = win - b.bet;
+            globalBalance += win; updateBalanceDisplay(); plFlash[k] = performance.now();
+            plHist.unshift({ m }); plHist = plHist.slice(0, 10);
+            document.getElementById('plinko-history').innerHTML = plHist.map(h => `<span class="px-2 py-1 rounded-lg text-xs font-orbitron" style="color:${plColor(h.m)};border:1px solid ${plColor(h.m)}">${h.m}x</span>`).join('');
+            document.getElementById('plinko-msg').innerHTML = `<span style="color:${plColor(m)}">x${m} — ${net >= 0 ? '+' : '−'}$${Math.abs(net)}</span>`;
+            if (!plRaf) plRaf = requestAnimationFrame(plLoop);
+        }
+        function plAuto() {
+            if (plAutoOn) return;
+            plAutoOn = true; let n = 0;
+            const id = setInterval(() => { if (!plDrop() || ++n >= 10) { clearInterval(id); plAutoOn = false; } }, 260);
+        }
 
         // --- ROULETTE LOGIC ---
         const RL_RED = [1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
