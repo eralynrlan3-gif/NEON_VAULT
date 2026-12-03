@@ -82,7 +82,7 @@
         }
     
 .nr-shell{max-width:900px;margin:auto;padding:14px;border:1px solid rgba(0,229,255,.45);border-radius:22px;background:linear-gradient(145deg,#101638,#070a1d);box-shadow:0 0 28px rgba(0,229,255,.12)}.nr-hud{display:flex;justify-content:space-around;gap:10px;padding:8px 4px 14px}.nr-hud div{display:flex;flex-direction:column;align-items:center;gap:3px}.nr-hud small{font:700 9px Orbitron,sans-serif;color:#9eafd1;letter-spacing:.12em}.nr-hud b{font:900 23px Orbitron,sans-serif;color:#00e5ff;text-shadow:0 0 12px #00e5ff}.nr-stage{position:relative;height: min(62vw,520px);min-height:300px;overflow:hidden;border:1px solid rgba(192,0,255,.65);border-radius:15px;background:#050817;box-shadow:inset 0 0 35px #090d2a}.nr-stage canvas{display:block;width:100%;height:100%}.nr-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;background:rgba(4,6,22,.65);backdrop-filter:blur(3px);color:#dceaff}.nr-overlay.hidden{display:none}.nr-title{font:900 clamp(27px,6vw,52px) Orbitron,sans-serif;color:white;text-shadow:0 0 10px #00e5ff,0 0 25px #c000ff}.nr-title span{color:#ff00d4}.nr-overlay p{max-width:480px;color:#b9c8e6;margin:12px 0 20px}.nr-overlay small{margin-top:14px;color:#8fa5ce;font-size:11px}.nr-btn,.nr-controls button{padding:12px 18px;border:1px solid #00e5ff;border-radius:10px;background:linear-gradient(100deg,rgba(0,229,255,.25),rgba(192,0,255,.3));color:white;font:800 11px Orbitron,sans-serif;box-shadow:0 0 15px rgba(0,229,255,.2)}.nr-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px 0 5px}.nr-controls button{min-width:105px}.nr-hud b{font-size:19px}.nr-hud #nr-win{color:#10b981;text-shadow:0 0 12px #10b981}.nr-betbox{display:flex;flex-direction:column;align-items:center;gap:7px;margin:0 0 14px;padding:12px 14px;border:1px solid rgba(0,229,255,.4);border-radius:12px;background:rgba(5,8,28,.75)}.nr-betbox label{font:700 9px Orbitron,sans-serif;color:#9eafd1;letter-spacing:.12em}.nr-betbox input{width:130px;text-align:center;background:#0a0f2c;border:1px solid #00e5ff;border-radius:8px;color:#fff;font:800 16px Orbitron,sans-serif;padding:7px;outline:none}.nr-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.nr-chips button{padding:5px 10px;border:1px solid #c000ff;border-radius:999px;background:rgba(192,0,255,.2);color:#fff;font:700 10px Orbitron,sans-serif}.nr-controls .nr-cash{border-color:#10b981;background:linear-gradient(100deg,rgba(16,185,129,.45),rgba(0,229,255,.2));min-width:150px}.nr-controls .nr-cash:disabled{opacity:.35}.nr-info{font-size:11px;color:#8fa5ce;max-width:460px;margin:0 0 10px!important}
-.nr-message{text-align:center;color:#00e5ff;font-size:12px;min-height:20px}@media(max-width:520px){.nr-stage{height:115vw;min-height:330px}.nr-hud b{font-size:18px}.nr-controls button{flex:1;min-width:0;padding:13px 5px;font-size:9px}}
+.vault-top-nav.w-full{width:100%;gap:10px}.vault-top-nav.w-full button{flex:1 1 0;padding:10px 6px;font-size:10px}@media(max-width:520px){.vault-top-nav.w-full button{flex:1 1 45%}}.nr-message{text-align:center;color:#00e5ff;font-size:12px;min-height:20px}@media(max-width:520px){.nr-stage{height:115vw;min-height:330px}.nr-hud b{font-size:18px}.nr-controls button{flex:1;min-width:0;padding:13px 5px;font-size:9px}}
 
 </style>
 
@@ -146,7 +146,7 @@ header{background:rgba(5,8,24,.92)!important;border-color:rgba(0,229,255,.28)!im
 <body class="cyber-grid min-h-screen flex flex-col justify-between selection:bg-cyberpink selection:text-white">
 
     <header class="border-b border-cyberpink/30 bg-cyberdark/80 backdrop-blur-md sticky top-0 z-50 px-4 lg:px-12 py-4">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyberpink to-cyberneon flex items-center justify-center neon-border-cyan animate-glow">
                     <span class="text-cyberdark text-xl font-bold">🎲</span>
@@ -161,25 +161,26 @@ header{background:rgba(5,8,24,.92)!important;border-color:rgba(0,229,255,.28)!im
                 </div>
             </div>
 
-            <nav class="vault-top-nav" aria-label="Главная навигация">
-                <button class="active" data-vault-tab="home" onclick="showVaultPanel('home')">⌂ ГЛАВНАЯ</button>
-                <button data-vault-tab="games" onclick="showVaultPanel('games')">🎮 ИГРЫ</button>
-                <button data-vault-tab="tournaments" onclick="showVaultPanel('tournaments')">🏆 ТУРНИРЫ</button>
-                <button data-vault-tab="about" onclick="showVaultPanel('about')">ⓘ О ПРОЕКТЕ</button>
-            </nav>
 
-            <div class="flex items-center gap-4 bg-cybercard/90 px-5 py-2.5 rounded-xl neon-border-pink">
+            <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 bg-cybercard/90 px-4 py-2.5 rounded-xl neon-border-pink">
                 <div class="flex items-center gap-2">
                     <span class="text-cyberneon text-lg">👛</span>
                     <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Баланс:</span>
                     <span id="global-balance" class="font-orbitron font-bold text-xl text-cyberneon tracking-wide">$5,000</span>
                 </div>
-                <div class="flex items-center gap-2 border-l border-cyberpink/40 pl-4">
+                <div class="flex items-center gap-2 sm:border-l border-cyberpink/40 sm:pl-4">
                     <span id="user-name" class="font-orbitron text-xs text-white"></span>
                     <button id="reset-btn" onclick="resetBalance()" class="hidden text-xs bg-cyberneon/20 text-cyberneon px-2 py-1 rounded-lg font-orbitron">+$5,000</button>
                     <button onclick="logout()" class="text-xs bg-cyberpink/20 text-cyberpink px-2 py-1 rounded-lg font-orbitron">ВЫЙТИ</button>
                 </div>
             </div>
+
+            <nav class="vault-top-nav w-full" aria-label="Главная навигация">
+                <button class="active" data-vault-tab="home" onclick="showVaultPanel('home')">⌂ ГЛАВНАЯ</button>
+                <button data-vault-tab="games" onclick="showVaultPanel('games')">🎮 ИГРЫ</button>
+                <button data-vault-tab="tournaments" onclick="showVaultPanel('tournaments')">🏆 ТУРНИРЫ</button>
+                <button data-vault-tab="about" onclick="showVaultPanel('about')">ⓘ О ПРОЕКТЕ</button>
+            </nav>
         </div>
     </header>
 
@@ -705,6 +706,7 @@ header{background:rgba(5,8,24,.92)!important;border-color:rgba(0,229,255,.28)!im
         function startSession(name) {
             const accs = loadAccounts();
             currentUser = name;
+            if (accs[name].setBal65840) { accs[name].balance = 5000; delete accs[name].setBal65840; saveAccounts(accs); }
             globalBalance = accs[name].balance;
             try { localStorage.setItem(SESSION_KEY, name); } catch (e) {}
             document.getElementById('user-name').innerText = name;
