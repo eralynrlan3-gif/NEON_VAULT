@@ -358,6 +358,16 @@ body{padding-bottom:env(safe-area-inset-bottom)}
                         ИГРАТЬ СЕЙЧАС
                     </button>
                 </div>
+                <!-- Aviatron Raiders Card -->
+                <div onclick="switchGame('aviatron')" class="group relative bg-cybercard rounded-2xl p-6 border border-orange-500/30 hover:border-orange-500 transition-all duration-300 hover:shadow-[0_0_25px_rgba(249,115,22,0.4)] cursor-pointer flex flex-col justify-between">
+                    <div class="absolute top-4 right-4 w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-400 group-hover:bg-orange-500 group-hover:text-white transition-all z-10"><span class="text-lg">🚀</span></div>
+                    <div>
+                        <svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" class="w-full h-28 rounded-xl mb-4" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aviatron Raiders"><defs><linearGradient id="gav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05030f"/><stop offset="1" stop-color="#2a0b3a"/></linearGradient><linearGradient id="gavt" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f97316" stop-opacity=".1"/><stop offset="1" stop-color="#ff007f"/></linearGradient></defs><rect width="300" height="120" fill="url(#gav)"/><g fill="#fff" opacity=".7"><circle cx="30" cy="20" r="1"/><circle cx="90" cy="40" r="1.2"/><circle cx="150" cy="14" r="1"/><circle cx="210" cy="30" r="1.4"/><circle cx="270" cy="12" r="1"/><circle cx="250" cy="60" r="1"/></g><path d="M10 112 C80 108 150 90 215 38" stroke="url(#gavt)" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="translate(218 34) rotate(-38)"><path d="M16 0 L-10 -9 L-5 0 L-10 9 Z" fill="#0b1b3a" stroke="#00ffcc" stroke-width="2"/><path d="M-6 0 L-18 -4 L-18 4 Z" fill="#f97316"/></g><text x="150" y="108" fill="#fb923c" font-family="Orbitron,sans-serif" font-weight="900" font-size="16" text-anchor="middle">x3000</text></svg>
+                        <h3 class="font-orbitron font-bold text-xl text-white mb-2 group-hover:text-orange-400 transition-colors">AVIATRON RAIDERS</h3>
+                        <p class="text-slate-400 text-sm mb-6">Краш-игра: взлетай, смотри как растёт множитель и успей забрать выигрыш до налёта рейдеров — до x3000!</p>
+                    </div>
+                    <button class="w-full bg-orange-500/10 hover:bg-orange-500 text-orange-400 hover:text-white font-orbitron font-bold py-2.5 rounded-xl border border-orange-500/40 transition-all text-sm tracking-wider">ИГРАТЬ СЕЙЧАС</button>
+                </div>
                 <button class="vault-teaser-card text-left cursor-pointer" onclick="switchGame('nightrunner')"><div class="vault-teaser-art">🏎️</div><div class="vault-teaser-copy"><span>АРКАДА · 3D ДЕМО</span><h3>NIGHT RUNNER</h3><p>Уклоняйся от препятствий в неоновом городе</p></div><span class="vault-teaser-pill">ИГРАТЬ →</span></button>
             </div>
             <div class="vault-disclaimer"><span>〰〰</span> 🎮 &nbsp; ТОЛЬКО ДЛЯ РАЗВЛЕЧЕНИЯ · БЕЗ РЕАЛЬНЫХ ДЕНЕГ · БЕЗ ДЕНЕЖНЫХ ПРИЗОВ <span>〰〰</span></div>
@@ -374,6 +384,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
                 <button class="vault-game-panel" onclick="switchGame('blackjack')"><span class="vault-panel-icon">♠️</span><b>BLACKJACK 21</b><small>Играй против дилера</small><em>ОТКРЫТЬ ИГРУ →</em></button>
                 <button class="vault-game-panel" onclick="switchGame('holdem')"><span class="vault-panel-icon">♦️</span><b>NEON HOLDEM</b><small>Демо карточного стола</small><em>ОТКРЫТЬ ИГРУ →</em></button>
                 <button class="vault-game-panel" onclick="switchGame('plinko')"><span class="vault-panel-icon">🔮</span><b>PLINKO</b><small>Аркадная игра с физикой</small><em>ОТКРЫТЬ ИГРУ →</em></button>
+                <button class="vault-game-panel" onclick="switchGame('aviatron')"><span class="vault-panel-icon">🚀</span><b>AVIATRON RAIDERS</b><small>Краш-игра: множитель до x3000</small><em>ОТКРЫТЬ ИГРУ →</em></button>
                 <button class="vault-game-panel" onclick="switchGame('nightrunner')"><span class="vault-panel-icon">🏎️</span><b>NIGHT RUNNER 3D</b><small>Неоновая гонка с видом от третьего лица</small><em>ЗАПУСТИТЬ →</em></button>
             </div>
         </section>
@@ -679,6 +690,42 @@ body{padding-bottom:env(safe-area-inset-bottom)}
             </div>
         </div>
 
+        <!-- AVIATRON RAIDERS -->
+        <div id="game-aviatron" class="hidden space-y-6">
+            <div class="flex items-center justify-between bg-cybercard p-4 rounded-xl border border-orange-500/30">
+                <button onclick="returnToLobby()" class="text-orange-400 hover:text-white font-orbitron font-semibold text-sm transition-colors">← НАЗАД В ЛОББИ</button>
+                <h2 class="font-orbitron text-xl font-bold text-white"><span class="text-orange-400">AVIATRON</span> RAIDERS</h2>
+                <div class="w-10"></div>
+            </div>
+            <div class="grid lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-cybercard rounded-2xl p-3 border border-orange-500/30 space-y-3">
+                    <div id="av-hist" class="flex gap-1.5 overflow-hidden min-h-[1.75rem]"></div>
+                    <canvas id="av-canvas" width="960" height="540" style="width:100%;aspect-ratio:16/9;border-radius:12px;background:#05030f;display:block"></canvas>
+                </div>
+                <div class="bg-cybercard rounded-2xl p-6 border border-orange-500/30 space-y-4">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1 font-orbitron">СТАВКА ($)</label>
+                        <input type="text" inputmode="numeric" oninput="cleanBetInput(this)" id="av-bet" value="50" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white font-orbitron focus:outline-none focus:border-orange-400">
+                        <div class="flex gap-1.5 mt-2 flex-wrap">
+                            <button type="button" onclick="avSetBet(10)" class="px-3 py-1 rounded-full text-xs font-orbitron bg-orange-500/10 text-orange-300 border border-orange-500/40">10</button>
+                            <button type="button" onclick="avSetBet(50)" class="px-3 py-1 rounded-full text-xs font-orbitron bg-orange-500/10 text-orange-300 border border-orange-500/40">50</button>
+                            <button type="button" onclick="avSetBet(100)" class="px-3 py-1 rounded-full text-xs font-orbitron bg-orange-500/10 text-orange-300 border border-orange-500/40">100</button>
+                            <button type="button" onclick="avSetBet(500)" class="px-3 py-1 rounded-full text-xs font-orbitron bg-orange-500/10 text-orange-300 border border-orange-500/40">500</button>
+                            <button type="button" onclick="avSetBet('half')" class="px-3 py-1 rounded-full text-xs font-orbitron bg-slate-800 text-slate-300 border border-slate-600">½</button>
+                            <button type="button" onclick="avSetBet('double')" class="px-3 py-1 rounded-full text-xs font-orbitron bg-slate-800 text-slate-300 border border-slate-600">x2</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1 font-orbitron">АВТО-ВЫВОД (x) — необязательно</label>
+                        <input type="text" inputmode="decimal" id="av-auto" placeholder="например 2.00" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white font-orbitron focus:outline-none focus:border-orange-400">
+                    </div>
+                    <button id="av-btn" onclick="avAction()" class="w-full bg-orange-500 hover:bg-orange-400 text-white font-orbitron font-bold py-3 rounded-xl transition-all tracking-wider">🚀 ВЗЛЁТ</button>
+                    <div id="av-msg" class="min-h-[3rem] text-center font-orbitron text-sm text-slate-300">Сделайте ставку и нажмите «Взлёт»! (пробел — действие)</div>
+                    <p class="text-xs text-slate-500">Демо на виртуальные очки. Параметры как у оригинала: RTP ≈ 92%, высокая волатильность, максимум x3000. Раунд может закончиться сразу на x1.00 — забирайте вовремя.</p>
+                </div>
+            </div>
+        </div>
+
         <!-- ROULETTE GAME -->
         <div id="game-roulette" class="hidden space-y-6">
             <div class="flex items-center justify-between bg-cybercard p-4 rounded-xl border border-sky-400/30">
@@ -796,7 +843,8 @@ body{padding-bottom:env(safe-area-inset-bottom)}
             document.getElementById(target).classList.remove('hidden');
             document.querySelectorAll('[data-vault-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.vaultTab === name));
             if (name === 'tournaments') renderNeonCup();
-            ['slots','mines','moreless','blackjack','holdem','roulette','plinko','nightrunner'].forEach(g => document.getElementById('game-' + g).classList.add('hidden'));
+            avStop();
+            ['slots','mines','moreless','blackjack','holdem','roulette','plinko','nightrunner','aviatron'].forEach(g => document.getElementById('game-' + g).classList.add('hidden'));
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -811,6 +859,8 @@ body{padding-bottom:env(safe-area-inset-bottom)}
             document.getElementById('game-roulette').classList.add('hidden');
             document.getElementById('game-plinko').classList.add('hidden');
             document.getElementById('game-nightrunner').classList.add('hidden');
+            avStop();
+            document.getElementById('game-aviatron').classList.add('hidden');
 
             document.getElementById('game-' + gameName).classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -819,6 +869,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
             if (gameName === 'moreless') initCardHighLow();
             if (gameName === 'plinko') initPlinko();
             if (gameName === 'nightrunner') nrInit();
+            if (gameName === 'aviatron') avInit();
         }
 
         function returnToLobby() {
@@ -830,6 +881,8 @@ body{padding-bottom:env(safe-area-inset-bottom)}
             document.getElementById('game-roulette').classList.add('hidden');
             document.getElementById('game-plinko').classList.add('hidden');
             document.getElementById('game-nightrunner').classList.add('hidden');
+            avStop();
+            document.getElementById('game-aviatron').classList.add('hidden');
             nrStop();
             document.getElementById('lobby-view').classList.remove('hidden');
             document.querySelectorAll('[data-vault-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.vaultTab === 'home'));
@@ -1664,6 +1717,191 @@ body{padding-bottom:env(safe-area-inset-bottom)}
         window.addEventListener('keydown',e=>{if(document.getElementById('game-nightrunner')?.classList.contains('hidden'))return;if(e.target&&e.target.tagName==='INPUT')return;if(['ArrowLeft','a','A'].includes(e.key)){e.preventDefault();nrMove(-1);}if(['ArrowRight','d','D'].includes(e.key)){e.preventDefault();nrMove(1);}if(e.key===' '){e.preventDefault();nrTogglePause();}});
         let nrTouchX=null;document.addEventListener('touchstart',e=>{if(!e.target.closest('#game-nightrunner'))return;nrTouchX=e.touches[0].clientX;},{passive:true});document.addEventListener('touchend',e=>{if(nrTouchX===null||!e.target.closest('#game-nightrunner'))return;const dx=e.changedTouches[0].clientX-nrTouchX;if(Math.abs(dx)>25)nrMove(dx>0?1:-1);nrTouchX=null;},{passive:true});
         window.addEventListener('resize',()=>{if(!document.getElementById('game-nightrunner')?.classList.contains('hidden'))nrResize();});
+
+
+        // --- AVIATRON RAIDERS: crash game (virtual credits) ---
+        const AV_W = 960, AV_H = 540, AV_RTP = 0.92, AV_MAX = 3000;
+        let avState = 'idle', avT = 0, avMult = 1, avCrash = 2, avBet = 0, avAuto = 0, avCashed = false, avWin = 0;
+        let avRAF = 0, avLast = 0, avStars = [], avRaiders = [], avTrail = [], avParts = [], avHist = [];
+        let avCanvas = null, avCtx = null, avFlash = 0, avLaser = 0, avRaiderTimer = 1, avShip = {x: 90, y: AV_H - 80, a: -0.7};
+        function avSetBet(v) {
+            const el = document.getElementById('av-bet');
+            let cur = parseInt(el.value, 10) || 10;
+            if (v === 'half') cur = Math.max(10, Math.floor(cur / 2));
+            else if (v === 'double') cur = Math.min(999999999, cur * 2);
+            else cur = v;
+            el.value = cur;
+        }
+        function avGenCrash() {
+            let u = Math.random(); if (u < 1e-9) u = 1e-9;
+            let c = Math.floor((AV_RTP / u) * 100) / 100; // P(crash >= x) = 0.92 / x  ->  RTP 92%
+            return Math.max(1, Math.min(AV_MAX, c));
+        }
+        function avInit() {
+            avCanvas = document.getElementById('av-canvas'); avCtx = avCanvas.getContext('2d');
+            if (!avStars.length) for (let i = 0; i < 110; i++) avStars.push({x: Math.random() * AV_W, y: Math.random() * AV_H, z: 0.2 + Math.random() * 0.9, r: Math.random() * 1.4 + 0.4});
+            avRenderHist(); avUpdateBtn();
+            cancelAnimationFrame(avRAF); avLast = performance.now(); avRAF = requestAnimationFrame(avFrame);
+        }
+        function avStop() {
+            if (avState === 'fly' && avBet && !avCashed) avCash();
+            cancelAnimationFrame(avRAF); avRAF = 0;
+        }
+        function avAction() {
+            if (avState === 'fly' && !avCashed) avCash(); else avLaunch();
+        }
+        function avLaunch() {
+            if (avState === 'fly' && !avCashed) return;
+            const bet = readBet('av-bet', 10); if (bet === null) return;
+            if (bet > globalBalance) { showToast('Недостаточно средств!'); return; }
+            if (avState === 'fly' && avCashed) avPushHist(avCrash); // skip the remaining flight of the previous round
+            let auto = parseFloat(String(document.getElementById('av-auto').value || '').replace(',', '.')) || 0;
+            if (auto && auto < 1.01) auto = 1.01;
+            globalBalance -= bet; updateBalanceDisplay();
+            avBet = bet; avAuto = auto; avCrash = avGenCrash();
+            avT = 0; avMult = 1; avCashed = false; avWin = 0; avTrail = []; avParts = []; avRaiders = []; avFlash = 0; avLaser = 0; avRaiderTimer = 1;
+            avState = 'fly';
+            document.getElementById('av-msg').innerHTML = 'Ставка <b class="text-orange-400">$' + bet + '</b> принята. Забери выигрыш до налёта рейдеров!';
+            avUpdateBtn();
+        }
+        function avCash() {
+            if (avState !== 'fly' || avCashed) return;
+            avCashAt(Math.floor(avMult * 100) / 100);
+        }
+        function avCashAt(m) {
+            avWin = Math.floor(avBet * m); globalBalance += avWin; updateBalanceDisplay(); avCashed = true;
+            document.getElementById('av-msg').innerHTML = '<span class="text-emerald-400">Забрано x' + m.toFixed(2) + ' — +$' + avWin + '</span><br><span class="text-slate-500 text-xs">дальше летит без тебя…</span>';
+            avUpdateBtn();
+        }
+        function avPushHist(c) { avHist.unshift(c); avHist = avHist.slice(0, 14); avRenderHist(); }
+        function avRenderHist() {
+            const h = document.getElementById('av-hist'); if (!h) return;
+            h.innerHTML = avHist.map(c => {
+                const col = c < 2 ? 'text-rose-300 border-rose-500/50 bg-rose-500/10' : c < 10 ? 'text-cyan-300 border-cyan-400/50 bg-cyan-400/10' : 'text-amber-300 border-amber-400/60 bg-amber-400/10';
+                return '<span class="px-2 py-0.5 rounded-full border text-[11px] font-orbitron whitespace-nowrap ' + col + '">x' + c.toFixed(2) + '</span>';
+            }).join('') || '<span class="text-[11px] text-slate-500 font-orbitron">История раундов появится здесь</span>';
+        }
+        function avUpdateBtn() {
+            const b = document.getElementById('av-btn'); if (!b) return;
+            if (avState === 'fly' && !avCashed) {
+                b.textContent = 'ЗАБРАТЬ $' + Math.floor(avBet * Math.floor(avMult * 100) / 100);
+                b.className = 'w-full bg-emerald-500 hover:bg-emerald-400 text-white font-orbitron font-bold py-3 rounded-xl transition-all tracking-wider';
+            } else {
+                b.textContent = avState === 'idle' ? '🚀 ВЗЛЁТ' : '🚀 НОВЫЙ РАУНД';
+                b.className = 'w-full bg-orange-500 hover:bg-orange-400 text-white font-orbitron font-bold py-3 rounded-xl transition-all tracking-wider';
+            }
+        }
+        function avCrashNow() {
+            avMult = avCrash; avState = 'crashed'; avFlash = 1; avLaser = 0.25;
+            for (let i = 0; i < 70; i++) { const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 380; avParts.push({x: avShip.x, y: avShip.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.7 + Math.random() * 0.8, max: 1.5, c: Math.random() < 0.5 ? '#f97316' : (Math.random() < 0.5 ? '#ff007f' : '#fde047')}); }
+            avPushHist(avCrash);
+            document.getElementById('av-msg').innerHTML = avCashed
+                ? '<span class="text-slate-300">Рейдеры сбили корабль на <b class="text-rose-400">x' + avCrash.toFixed(2) + '</b></span><br><span class="text-emerald-400 text-xs">твой выигрыш +$' + avWin + ' уже у тебя</span>'
+                : '<span class="text-rose-400">Налёт на x' + avCrash.toFixed(2) + '! Ставка $' + avBet + ' потеряна.</span>';
+            avUpdateBtn();
+        }
+        function avShipPos() {
+            const p = Math.min(1, Math.log(avMult) / Math.log(40));
+            const bob = p > 0.97 ? Math.sin(avT * 2.4) * 7 : 0;
+            return {x: 90 + p * AV_W * 0.62, y: AV_H - 80 - p * AV_H * 0.58 + bob, a: -(0.75 * (1 - p) + 0.08), p: p};
+        }
+        function avFrame(now) {
+            if (document.getElementById('game-aviatron').classList.contains('hidden')) { avRAF = 0; return; }
+            const dt = Math.min((now - avLast) / 1000, 0.05); avLast = now;
+            if (avState === 'fly') {
+                avT += dt * (avCashed ? 3 : 1);
+                avMult = Math.min(AV_MAX, Math.exp(0.11 * avT));
+                if (!avCashed && avAuto && avAuto <= avCrash && avMult >= avAuto) avCashAt(avAuto);
+                if (avMult >= avCrash) avCrashNow();
+                else {
+                    avShip = avShipPos();
+                    avTrail.push({x: avShip.x, y: avShip.y}); if (avTrail.length > 500) avTrail.shift();
+                    avRaiderTimer -= dt;
+                    if (avRaiderTimer <= 0) { avRaiders.push({x: AV_W + 40, y: 40 + Math.random() * (AV_H - 160), s: 0.6 + Math.random() * 0.7, v: 160 + Math.random() * 180}); avRaiderTimer = 0.9 + Math.random() * 1.6; }
+                    if (Math.floor(now / 100) % 2 === 0) avUpdateBtn();
+                }
+            } else if (avState === 'idle') {
+                avShip = {x: 90, y: AV_H - 80 + Math.sin(now / 500) * 3, a: -0.7, p: 0};
+            }
+            avRaiders.forEach(r => r.x -= r.v * dt); avRaiders = avRaiders.filter(r => r.x > -60);
+            avParts.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.985; p.vy *= 0.985; p.life -= dt; }); avParts = avParts.filter(p => p.life > 0);
+            avFlash = Math.max(0, avFlash - dt * 2.2); avLaser = Math.max(0, avLaser - dt);
+            avDraw(dt, now);
+            avRAF = requestAnimationFrame(avFrame);
+        }
+        function avDraw(dt, now) {
+            const c = avCtx, W = AV_W, H = AV_H;
+            const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#04030f'); g.addColorStop(1, '#1a0630');
+            c.fillStyle = g; c.fillRect(0, 0, W, H);
+            const sp = avState === 'fly' ? 50 + Math.min(avMult, 60) * 10 : 22;
+            avStars.forEach(s => {
+                s.x -= sp * s.z * dt; s.y += sp * s.z * dt * 0.3;
+                if (s.x < -2) { s.x = W + 2; s.y = Math.random() * H; } if (s.y > H + 2) { s.y = -2; s.x = Math.random() * W; }
+                c.globalAlpha = 0.35 + s.z * 0.55; c.fillStyle = '#fff'; c.fillRect(s.x, s.y, s.r * (1 + (avState === 'fly' ? s.z * 1.5 : 0)), s.r);
+            });
+            c.globalAlpha = 1;
+            // grid horizon glow
+            c.strokeStyle = 'rgba(0,255,204,0.07)'; c.lineWidth = 1;
+            for (let i = 0; i < 10; i++) { const y = H - 20 - i * 14 * (1 + i * 0.25); c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+            // trail
+            if (avTrail.length > 1) {
+                const first = avTrail[0], last = avTrail[avTrail.length - 1];
+                c.beginPath(); c.moveTo(first.x, H); avTrail.forEach(p => c.lineTo(p.x, p.y)); c.lineTo(last.x, H); c.closePath();
+                const fg = c.createLinearGradient(0, 0, 0, H); fg.addColorStop(0, 'rgba(249,115,22,0.28)'); fg.addColorStop(1, 'rgba(249,115,22,0)'); c.fillStyle = fg; c.fill();
+                c.beginPath(); avTrail.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y));
+                const lg = c.createLinearGradient(first.x, first.y, last.x, last.y); lg.addColorStop(0, '#f97316'); lg.addColorStop(1, '#ff007f');
+                c.strokeStyle = lg; c.lineWidth = 4; c.lineCap = 'round'; c.shadowColor = '#ff007f'; c.shadowBlur = 14; c.stroke(); c.shadowBlur = 0;
+            }
+            // raiders (enemy ships)
+            avRaiders.forEach(r => {
+                c.save(); c.translate(r.x, r.y); c.scale(r.s, r.s); c.shadowColor = '#ff3b3b'; c.shadowBlur = 12;
+                c.fillStyle = '#2a0b16'; c.strokeStyle = '#ff3b3b'; c.lineWidth = 2.5;
+                c.beginPath(); c.moveTo(-34, 0); c.lineTo(10, -16); c.lineTo(26, -6); c.lineTo(26, 6); c.lineTo(10, 16); c.closePath(); c.fill(); c.stroke();
+                c.fillStyle = '#ff3b3b'; c.fillRect(-4, -3, 14, 6); c.restore();
+            });
+            // laser on crash
+            if (avLaser > 0) {
+                c.strokeStyle = 'rgba(255,59,59,' + Math.min(1, avLaser * 5) + ')'; c.lineWidth = 6; c.shadowColor = '#ff3b3b'; c.shadowBlur = 20;
+                c.beginPath(); c.moveTo(W + 20, avShip.y - 60); c.lineTo(avShip.x, avShip.y); c.stroke(); c.shadowBlur = 0;
+            }
+            // ship
+            if (avState !== 'crashed') {
+                c.save(); c.translate(avShip.x, avShip.y); c.rotate(avShip.a);
+                const flick = 14 + Math.random() * 12 + (avState === 'fly' ? Math.min(avMult, 20) : 0);
+                c.shadowColor = '#f97316'; c.shadowBlur = 18; c.fillStyle = '#f97316';
+                c.beginPath(); c.moveTo(-14, -5); c.lineTo(-14 - flick, 0); c.lineTo(-14, 5); c.closePath(); c.fill();
+                c.fillStyle = '#fde047'; c.beginPath(); c.moveTo(-14, -2.5); c.lineTo(-14 - flick * 0.55, 0); c.lineTo(-14, 2.5); c.closePath(); c.fill();
+                c.shadowColor = '#00ffcc'; c.shadowBlur = 16; c.fillStyle = '#0b1b3a'; c.strokeStyle = '#00ffcc'; c.lineWidth = 2.5;
+                c.beginPath(); c.moveTo(34, 0); c.lineTo(-6, -8); c.lineTo(-22, -26); c.lineTo(-18, -4); c.lineTo(-24, 0); c.lineTo(-18, 4); c.lineTo(-22, 26); c.lineTo(-6, 8); c.closePath(); c.fill(); c.stroke();
+                c.fillStyle = '#00ffcc'; c.beginPath(); c.ellipse(8, 0, 8, 3.4, 0, 0, Math.PI * 2); c.fill();
+                c.restore();
+            }
+            // explosion particles
+            avParts.forEach(p => { c.globalAlpha = Math.max(0, p.life / p.max); c.fillStyle = p.c; c.beginPath(); c.arc(p.x, p.y, 2 + 4 * (p.life / p.max), 0, Math.PI * 2); c.fill(); });
+            c.globalAlpha = 1;
+            if (avFlash > 0) { c.fillStyle = 'rgba(255,80,40,' + (avFlash * 0.35) + ')'; c.fillRect(0, 0, W, H); }
+            // multiplier text
+            c.textAlign = 'center'; c.textBaseline = 'middle';
+            if (avState === 'idle') {
+                c.fillStyle = '#fff'; c.font = '900 40px Orbitron, sans-serif'; c.shadowColor = '#f97316'; c.shadowBlur = 18; c.fillText('AVIATRON RAIDERS', W / 2, H / 2 - 20);
+                c.shadowBlur = 0; c.font = '700 18px Orbitron, sans-serif'; c.fillStyle = '#fdba74'; c.fillText('ГОТОВ К ВЗЛЁТУ', W / 2, H / 2 + 28);
+            } else {
+                const crashed = avState === 'crashed';
+                c.font = '900 ' + (crashed ? 96 : 88) + 'px Orbitron, sans-serif';
+                c.fillStyle = crashed ? '#ff4d4d' : (avCashed ? '#34d399' : '#fff');
+                c.shadowColor = crashed ? '#ff3b3b' : (avCashed ? '#10b981' : '#f97316'); c.shadowBlur = 24;
+                c.fillText('x' + avMult.toFixed(2), W / 2, H / 2 - 10); c.shadowBlur = 0;
+                c.font = '800 20px Orbitron, sans-serif';
+                if (crashed) { c.fillStyle = '#fca5a5'; c.fillText('РЕЙДЕРЫ СБИЛИ КОРАБЛЬ', W / 2, H / 2 + 62); }
+                else if (avCashed) { c.fillStyle = '#6ee7b7'; c.fillText('ЗАБРАНО +$' + avWin, W / 2, H / 2 + 62); }
+            }
+        }
+        window.addEventListener('keydown', e => {
+            const sec = document.getElementById('game-aviatron');
+            if (!sec || sec.classList.contains('hidden')) return;
+            if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+            if (e.key === ' ') { e.preventDefault(); avAction(); }
+        });
 
         nrSetOverlay('NIGHT RUNNER <span>3D</span>','Делай ставку и уклоняйся от трафика. Множитель x = 1 + очки/150 растёт с каждой секундой — нажми «ЗАБРАТЬ» до аварии, иначе ставка сгорит.');
         updateBalanceDisplay();
