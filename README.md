@@ -142,6 +142,42 @@ header{background:rgba(5,8,24,.92)!important;border-color:rgba(0,229,255,.28)!im
 
 </style>
 
+<style id="mobile-fixes">
+html,body{max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+img,svg{max-width:100%}canvas:not(#nr-canvas){max-width:100%;height:auto}
+button,.nr-btn,.nr-chips button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.nr-stage{touch-action:pan-y}.nr-overlay{overflow-y:auto;-webkit-overflow-scrolling:touch}.nr-overlay>:first-child{margin-top:auto}.nr-overlay>:last-child{margin-bottom:auto}.nr-overlay>*{flex-shrink:0}
+@media(max-width:640px){
+  header.sticky{position:static!important;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+  header h1{font-size:20px!important}header .neon-text-gradient{display:none}
+  header .w-10{width:34px;height:34px}
+  header .neon-border-pink{width:100%;justify-content:space-between;padding:8px 12px}
+  header .vault-top-nav.w-full{flex-wrap:nowrap;overflow-x:auto;gap:4px;padding:4px;scrollbar-width:none}
+  header .vault-top-nav.w-full::-webkit-scrollbar{display:none}
+  header .vault-top-nav.w-full button{flex:1 0 auto;padding:9px 8px;font-size:9px}
+  input,select,textarea{font-size:16px!important}
+  main,#lobby-view,section[id^=game-],div[id^=game-]{max-width:100%;min-width:0}
+  #game-nightrunner>div:first-child{padding:10px 12px;gap:8px}
+  #game-nightrunner>div:first-child h2{font-size:15px}
+  #game-nightrunner>div:first-child span.text-fuchsia-300{display:none}
+  .nr-shell{padding:8px;border-radius:16px}
+  .nr-hud{gap:2px;padding:4px 0 10px}.nr-hud div{flex:1;min-width:0}
+  .nr-hud b{font-size:15px!important}.nr-hud small{font-size:7px;letter-spacing:.06em;text-align:center}
+  .nr-stage{height:125vw;min-height:420px;max-height:calc(100vh - 220px)}
+  .nr-overlay{padding:12px}
+  .nr-title{font-size:26px}.nr-overlay p{font-size:12px;margin:8px 0 10px}
+  .nr-betbox{gap:5px;padding:8px 10px;margin-bottom:10px;width:100%;max-width:300px}
+  .nr-betbox input{width:110px;padding:6px;font-size:16px!important}
+  .nr-chips button{padding:6px 11px}
+  .nr-controls{gap:8px;padding:10px 0 2px}
+  .nr-controls button{flex:1 1 0;min-width:0;min-height:54px;font-size:11px;padding:10px 4px}
+  .nr-controls .nr-cash{order:-1;flex:1 1 100%;min-height:52px;font-size:13px}
+  .nr-controls #nr-pause{flex:.8 1 0}
+  .nr-message{font-size:11px}
+}
+@media(max-width:360px){.nr-hud small{font-size:6px}.nr-hud b{font-size:13px!important}header .vault-top-nav.w-full button{font-size:8px;padding:8px 6px}}
+</style>
 </head>
 <body class="cyber-grid min-h-screen flex flex-col justify-between selection:bg-cyberpink selection:text-white">
 
