@@ -191,9 +191,6 @@ body{padding-bottom:env(safe-area-inset-bottom)}
                     <h1 class="font-orbitron font-black text-2xl lg:text-3xl tracking-wider text-white drop-shadow-[0_0_10px_rgba(255,0,127,0.8)]">
                         NEON <span class="text-cyberneon">VAULT</span>
                     </h1>
-                    <div class="font-orbitron text-xs font-bold tracking-[0.25em] uppercase neon-text-gradient">
-                        ПОГРУЗИСЬ В НЕОНОВУЮ НОЧЬ
-                    </div>
                 </div>
             </div>
 
